@@ -24,7 +24,6 @@ class _DataRequestPageState extends State<DataRequestPage> {
   }
 
   void _submit() {
-    debugPrint('Data request submitted (static placeholder): email=${_email.text}');
     setState(() => _submitted = true);
   }
 
@@ -40,16 +39,25 @@ class _DataRequestPageState extends State<DataRequestPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Request types', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('Request types',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
-              const _Bullet('Access: what data we have about you (when applicable).'),
+              const _Bullet(
+                  'Access: what data we have about you (when applicable).'),
               const _Bullet('Correction: fix inaccurate details.'),
-              const _Bullet('Export: receive a copy of your data (format TBD).'),
-              const _Bullet('Deletion: remove your account data (where applicable).'),
+              const _Bullet(
+                  'Export: receive a copy of your data (format TBD).'),
+              const _Bullet(
+                  'Deletion: remove your account data (where applicable).'),
               const SizedBox(height: 14),
               Text(
                 'Disclaimer: This is not legal advice. Final processes and timelines must be defined and reviewed.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.5),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurface.withValues(alpha: 0.72),
+                    height: 1.5),
               ),
             ],
           ),
@@ -59,7 +67,11 @@ class _DataRequestPageState extends State<DataRequestPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Request form (placeholder)', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('Request form (placeholder)',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
               if (_submitted)
                 Container(
@@ -67,7 +79,8 @@ class _DataRequestPageState extends State<DataRequestPage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(AppRadius.lg),
                     color: scheme.primary.withValues(alpha: 0.10),
-                    border: Border.all(color: scheme.primary.withValues(alpha: 0.20)),
+                    border: Border.all(
+                        color: scheme.primary.withValues(alpha: 0.20)),
                   ),
                   child: Row(
                     children: [
@@ -76,20 +89,28 @@ class _DataRequestPageState extends State<DataRequestPage> {
                       Expanded(
                         child: Text(
                           'Submitted (placeholder). No request was actually sent.',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],
                   ),
                 ),
               if (_submitted) const SizedBox(height: 12),
-              TextField(controller: _email, decoration: const InputDecoration(labelText: 'Email'), keyboardType: TextInputType.emailAddress),
+              TextField(
+                  controller: _email,
+                  decoration: const InputDecoration(labelText: 'Email'),
+                  keyboardType: TextInputType.emailAddress),
               const SizedBox(height: 12),
               TextField(
                 controller: _details,
                 minLines: 4,
                 maxLines: 8,
-                decoration: const InputDecoration(labelText: 'Request details (type, country/region, context)'),
+                decoration: const InputDecoration(
+                    labelText:
+                        'Request details (type, country/region, context)'),
               ),
               const SizedBox(height: 14),
               SizedBox(
@@ -103,7 +124,10 @@ class _DataRequestPageState extends State<DataRequestPage> {
               const SizedBox(height: 10),
               Text(
                 kIsWeb ? 'Static web placeholder.' : 'Static placeholder.',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
               ),
             ],
           ),
@@ -127,7 +151,12 @@ class _Bullet extends StatelessWidget {
         children: [
           Icon(Icons.circle, size: 8, color: scheme.primary),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55))),
+          Expanded(
+              child: Text(text,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(height: 1.55))),
         ],
       ),
     );
