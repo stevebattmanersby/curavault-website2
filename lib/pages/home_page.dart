@@ -111,7 +111,7 @@ class HomePage extends StatelessWidget {
                       ),
                       FeatureTile(
                         icon: Icons.lock_outline,
-                        title: 'Privacy-first',
+                        title: 'Privacy information',
                         body:
                             'Built to minimize data exposure. Security and legal wording subject to review.',
                       ),
@@ -188,7 +188,7 @@ class HomePage extends StatelessWidget {
                                   ?.copyWith(fontWeight: FontWeight.w800)),
                           const SizedBox(height: 8),
                           Text(
-                            'See how CuraVault works and what’s included in each plan. Everything on this site is static for now — forms are placeholders.',
+                            'Explore the product and see which account options are currently available.',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -281,7 +281,7 @@ class _HeroCopy extends StatelessWidget {
             children: [
               Icon(Icons.lock, size: 16, color: scheme.primary),
               const SizedBox(width: 8),
-              Text('Encrypted health records | AI assistance',
+              Text('Personal health records',
                   style: Theme.of(context)
                       .textTheme
                       .labelSmall
@@ -290,8 +290,8 @@ class _HeroCopy extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: scheme.onSurface,
                   fontWeight: FontWeight.w900,
@@ -299,15 +299,16 @@ class _HeroCopy extends StatelessWidget {
                   letterSpacing: 0,
                 ),
             children: [
-              const TextSpan(text: 'Your health.\nAll in one '),
-              TextSpan(text: 'secure', style: TextStyle(color: scheme.primary)),
+              const TextSpan(text: 'Your health records.\nIn one '),
+              TextSpan(
+                  text: 'organised', style: TextStyle(color: scheme.primary)),
               const TextSpan(text: ' place.'),
             ],
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          'Store, organise, and understand your health information with a calm interface and AI assistance you can trust.',
+          'Explore a planned workspace for organising personal health documents and records.',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: scheme.onSurface.withValues(alpha: 0.74), height: 1.55),
         ),
@@ -331,7 +332,7 @@ class _HeroCopy extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          'Security and compliance wording should be reviewed before launch.',
+          'Product availability will be confirmed before commercial release.',
           style: Theme.of(context)
               .textTheme
               .labelSmall
@@ -348,14 +349,14 @@ class _HeroFeatureList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = const [
-      _HeroFeature(Icons.lock_outline, 'Private by design',
-          'Encrypted. You own your data.'),
-      _HeroFeature(Icons.auto_awesome, 'AI-powered organisation',
-          'Smarter insights. Faster answers.'),
+      _HeroFeature(Icons.lock_outline, 'Document organisation',
+          'Organise documents by person.'),
+      _HeroFeature(Icons.auto_awesome, 'Planned AI assistance',
+          'Document assistance is subject to launch verification.'),
       _HeroFeature(Icons.people_alt_outlined, 'For you and your family',
-          'Manage multiple profiles securely.'),
-      _HeroFeature(Icons.verified_user_outlined, 'Security-minded',
-          'Careful defaults for sensitive records.'),
+          'Keep track of records for family members.'),
+      _HeroFeature(Icons.verified_user_outlined, 'Record management',
+          'Find the planned document and profile tools.'),
     ];
     return Column(
       children: [
@@ -418,8 +419,8 @@ class _TrustStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final items = const [
-      _TrustItem(Icons.shield_outlined, 'Security-minded'),
-      _TrustItem(Icons.visibility_off_outlined, 'Privacy-first'),
+      _TrustItem(Icons.shield_outlined, 'Record management'),
+      _TrustItem(Icons.visibility_off_outlined, 'Privacy information'),
       _TrustItem(Icons.folder_open, 'Document clarity'),
       _TrustItem(Icons.people_alt_outlined, 'Family friendly'),
     ];
@@ -659,9 +660,9 @@ class _HomeFaqPreview extends StatelessWidget {
                   'No. CuraVault is intended as a personal document and record management tool. It does not provide medical diagnosis or treatment guidance.',
             ),
             FaqItem(
-              question: 'Do you claim HIPAA compliance?',
+              question: 'Where can I find privacy information?',
               answer:
-                  'We avoid unverified compliance claims. We use careful wording like “privacy-first” and “designed with security in mind”, and recommend legal review for any compliance statements.',
+                  'See the privacy information pages for the current status of the reviewed notice and verified request channel.',
             ),
           ],
         );

@@ -1,0 +1,103 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const origin = 'https://www.curavault.io';
+const publicRoutes = {
+  '/': ['Personal health records | CuraVault', 'Explore CuraVault’s planned personal and family health record workspace.'],
+  '/features': ['Features | CuraVault', 'Explore how CuraVault helps you organise documents and personal health records.'],
+  '/how-it-works': ['How it works | CuraVault', 'Explore how CuraVault is designed to organise personal health records.'],
+  '/pricing': ['Pricing | CuraVault', 'See the status of CuraVault Starter, Plus and Family plan information.'],
+  '/security': ['Security and privacy | CuraVault', 'Find website privacy information and the status of product disclosures.'],
+  '/faq': ['Frequently asked questions | CuraVault', 'Find answers to common questions about CuraVault.'],
+};
+const draftRoutes = {
+  '/support': 'Support',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy notice',
+  '/delete-account': 'Account deletion',
+  '/terms': 'Terms',
+  '/data-request': 'Privacy requests',
+};
+const privateRoutes = {
+  '/billing/success': 'Checkout return',
+  '/billing/cancel': 'Checkout interrupted',
+  '/reset-password': 'Reset password',
+  '/login': 'Web account access',
+};
+
+const metadataPattern =
+  /<!-- CURAVAULT_METADATA_START -->[\s\S]*?<!-- CURAVAULT_METADATA_END -->/;
+const canonicalUrl = (route) => new URL(route, origin).href;
+const escapeHtml = (value) => value
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;');
+
+export async function buildWebMetadata(output, { context, siteUrl } = {}) {
+  const indexable = context === 'production' &&
+    siteUrl?.replace(/\/$/, '') === origin;
+  const indexPath = join(output, 'index.html');
+  const template = await readFile(indexPath, 'utf8');
+  if (!metadataPattern.test(template)) {
+    throw new Error('Flutter index.html is missing the CuraVault metadata markers.');
+  }
+  const routes = {
+    ...publicRoutes,
+    ...Object.fromEntries(
+      Object.entries({ ...draftRoutes, ...privateRoutes }).map(([route, label]) =>
+        [route, [`${label} | CuraVault`, `${label} information for CuraVault.`]]),
+    ),
+  };
+  for (const [route, [title, description]] of Object.entries(routes)) {
+    const publicPage = Object.hasOwn(publicRoutes, route);
+    const metadata = [
+      '<!-- CURAVAULT_METADATA_START -->',
+      `<title>${escapeHtml(title)}</title>`,
+      `<meta name="description" content="${escapeHtml(description)}">`,
+      publicPage && indexable
+        ? `<link rel="canonical" href="${canonicalUrl(route)}">`
+        : '<meta name="robots" content="noindex, nofollow">',
+      '<!-- CURAVAULT_METADATA_END -->',
+    ];
+    const directory = join(output, route.slice(1));
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, 'index.html'),
+      template.replace(metadataPattern, metadata.join('\n  ')));
+  }
+
+  const noindexHeaders = indexable ? [] : ['/*\n  X-Robots-Tag: noindex, nofollow'];
+  for (const route of [...Object.keys(draftRoutes), ...Object.keys(privateRoutes)]) {
+    const fields = ['  X-Robots-Tag: noindex, nofollow'];
+    if (Object.hasOwn(privateRoutes, route)) {
+      fields.push('  Cache-Control: no-store', '  Referrer-Policy: no-referrer');
+    }
+    for (const path of [route, `${route}/`, `${route}/index.html`]) {
+      noindexHeaders.push([path, ...fields].join('\n'));
+    }
+  }
+  noindexHeaders.push('/404.html\n  X-Robots-Tag: noindex, nofollow');
+  await writeFile(join(output, '_headers'), `${noindexHeaders.join('\n\n')}\n`);
+
+  const sitemapEntries = indexable ? Object.keys(publicRoutes).map(
+    (route) => `  <url><loc>${canonicalUrl(route)}</loc></url>`) : [];
+  await writeFile(join(output, 'sitemap.xml'), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapEntries,
+    '</urlset>',
+    '',
+  ].join('\n'));
+  await writeFile(join(output, 'robots.txt'), indexable
+    ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
+    : 'User-agent: *\nAllow: /\n');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (!process.argv[2]) throw new Error('Provide the Flutter web output directory.');
+  await buildWebMetadata(process.argv[2], {
+    context: process.env.CONTEXT,
+    siteUrl: process.env.URL,
+  });
+}

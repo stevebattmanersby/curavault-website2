@@ -12,25 +12,27 @@ class FaqPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MarketingPage(
       title: 'FAQ',
-      lead: 'Practical answers about scope, privacy wording, and what’s live on this static site.',
+      lead: 'Answers about CuraVault and what you can do on this website.',
       children: [
         const SizedBox(height: 6),
         const _FaqList(),
         const SizedBox(height: 18),
         SectionCard(
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Still have questions?', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 8),
-                    Text('Send us a message — forms are placeholders for now, but we can refine the copy and flow.', style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
+              Text('Still have questions?',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              Text('See the current status of the contact channel.',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(height: 1.55)),
+              const SizedBox(height: 12),
               FilledButton(
                 onPressed: () => context.go(AppRoutes.contact),
                 child: const Text('Contact'),
@@ -57,21 +59,21 @@ class _FaqList extends StatelessWidget {
         ),
         SizedBox(height: 12),
         FaqItem(
-          question: 'Do you claim HIPAA compliance?',
+          question: 'Where can I find privacy information?',
           answer:
-              'We avoid unverified compliance claims. Wording like “privacy-first” and “designed with security in mind” is intentional, and any compliance statements should be reviewed by qualified professionals.',
+              'The privacy and data request pages explain which information and channels are still pending.',
         ),
         SizedBox(height: 12),
         FaqItem(
           question: 'Is there a backend, login, or billing connected?',
           answer:
-              'Not yet. This marketing site is static: no Firebase/Supabase, no Stripe, no newsletter backend, and no authentication is connected.',
+              'Registration, login, trial activation and checkout are unavailable on this marketing website.',
         ),
         SizedBox(height: 12),
         FaqItem(
           question: 'Can I request deletion of my account data?',
           answer:
-              'Yes — see the Account Deletion page for the intended process. As the product evolves, this will be updated to match the actual data flows.',
+              'See Account Deletion for the current status. You cannot submit a deletion request on this website.',
         ),
       ],
     );

@@ -1,499 +1,64 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:curavault_website/nav.dart';
 import 'package:curavault_website/site/marketing_page.dart';
-import 'package:curavault_website/site/widgets.dart';
 
 class PricingPage extends StatelessWidget {
   const PricingPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const _PricingPageBody();
-  }
-}
-
-class _PricingPageBody extends StatefulWidget {
-  const _PricingPageBody();
-
-  @override
-  State<_PricingPageBody> createState() => _PricingPageBodyState();
-}
-
-class _PricingPageBodyState extends State<_PricingPageBody> {
-  bool _annual = true;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return MarketingPage(
-      title: 'Pricing',
-      lead: 'Plan details and pricing are being finalised.',
-      children: [
-        LayoutBuilder(
-          builder: (context, c) {
-            final isWide = c.maxWidth >= 920;
-            final left = ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Choose what fits your household',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w900, letterSpacing: -0.3)),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Explore the planned options for individuals, families and carers. Prices and plan features will be confirmed before launch.',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.76),
-                        height: 1.55),
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: const [
-                      _MiniValueChip(
-                          icon: Icons.shield_outlined, label: 'Privacy-first'),
-                      _MiniValueChip(
-                          icon: Icons.lock_outline,
-                          label: 'Encryption-focused'),
-                      _MiniValueChip(
-                          icon: Icons.file_present_outlined,
-                          label: 'Export-ready'),
-                    ],
-                  ),
-                ],
-              ),
-            );
-
-            final right = SubtleTintPanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Billing',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 10),
-                  _BillingToggle(
-                    annual: _annual,
-                    onChange: (v) => setState(() => _annual = v),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Billing options and prices are yet to be confirmed.',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.72),
-                        height: 1.5),
-                  ),
-                ],
-              ),
-            );
-
-            if (!isWide) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  left,
-                  const SizedBox(height: 14),
-                  right,
-                ],
-              );
-            }
-
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => MarketingPage(
+        title: 'Pricing',
+        lead: 'Plan details and pricing are being finalised.',
+        children: [
+          LayoutBuilder(builder: (context, constraints) {
+            const gap = 16.0;
+            final columns = constraints.maxWidth >= 900
+                ? 3
+                : constraints.maxWidth >= 560
+                    ? 2
+                    : 1;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
               children: [
-                Expanded(child: left),
-                const SizedBox(width: 16),
-                SizedBox(width: 340, child: right),
+                for (final name in ['Starter', 'Plus', 'Family'])
+                  SizedBox(
+                    width:
+                        (constraints.maxWidth - gap * (columns - 1)) / columns,
+                    child: SectionCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                              header: true,
+                              child: Text(name,
+                                  style:
+                                      Theme.of(context).textTheme.titleLarge)),
+                          const SizedBox(height: 8),
+                          const Text('To be confirmed'),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
             );
-          },
-        ),
-        const SizedBox(height: 18),
-        LayoutBuilder(
-          builder: (context, c) {
-            final cols = c.maxWidth >= 980 ? 3 : 1;
-            final cards = [
-              PricingPlanCard(
-                leadingIcon: Icons.lock_outline,
-                name: 'Starter',
-                priceLabel: 'To be confirmed',
-                tagline: 'Plan details are being finalised.',
-                bullets: const ['Plan features to be confirmed'],
-                ctaLabel: 'Contact',
-                onCta: () => context.go(AppRoutes.contact),
-              ),
-              PricingPlanCard(
-                leadingIcon: Icons.health_and_safety_outlined,
-                name: 'Plus',
-                priceLabel: 'To be confirmed',
-                tagline: 'Plan details are being finalised.',
-                bullets: const ['Plan features to be confirmed'],
-                ctaLabel: 'Contact',
-                onCta: () => context.go(AppRoutes.contact),
-              ),
-              PricingPlanCard(
-                leadingIcon: Icons.people_alt_outlined,
-                name: 'Family',
-                priceLabel: 'To be confirmed',
-                tagline: 'Plan details are being finalised.',
-                bullets: const ['Plan features to be confirmed'],
-                ctaLabel: 'Talk to us',
-                onCta: () => context.go(AppRoutes.contact),
-              ),
-            ];
-            return _PricingGrid(columns: cols, children: cards);
-          },
-        ),
-        const SizedBox(height: 18),
-        SectionCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Features',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 12),
-              LayoutBuilder(
-                builder: (context, c) {
-                  final cols = c.maxWidth >= 920 ? 3 : 1;
-                  final items = const [
-                    _IncludedItem(
-                        icon: Icons.enhanced_encryption,
-                        title: 'Secure by design',
-                        body:
-                            'Encryption-focused architecture and careful defaults.'),
-                    _IncludedItem(
-                        icon: Icons.folder_open,
-                        title: 'Fast organisation',
-                        body:
-                            'Store, tag, and retrieve documents when you need them.'),
-                    _IncludedItem(
-                        icon: Icons.download,
-                        title: 'Export anytime',
-                        body: 'Portable exports so you’re never locked in.'),
-                    _IncludedItem(
-                        icon: Icons.manage_accounts_outlined,
-                        title: 'Profiles',
-                        body:
-                            'Built for individuals now, expanding to family & carers.'),
-                    _IncludedItem(
-                        icon: Icons.help_outline,
-                        title: 'Human support',
-                        body:
-                            'Support details will be confirmed before launch.'),
-                    _IncludedItem(
-                        icon: Icons.policy_outlined,
-                        title: 'Privacy-first',
-                        body:
-                            'Designed to respect sensitive health information.'),
-                  ];
-                  return _IncludedGrid(columns: cols, children: items);
-                },
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        SubtleTintPanel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('About billing',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 10),
-              Text(
-                'Plan details and checkout options will be confirmed before launch.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurface.withValues(alpha: 0.74),
-                    height: 1.55),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () => context.go(AppRoutes.faq),
-                    icon: Icon(Icons.help_outline, color: scheme.onSurface),
-                    label: const Text('FAQ'),
-                  ),
-                  FilledButton.icon(
-                    onPressed: () => context.go(AppRoutes.contact),
-                    icon: Icon(Icons.mail_outline, color: scheme.onPrimary),
-                    label: const Text('Contact'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _BillingToggle extends StatelessWidget {
-  const _BillingToggle({required this.annual, required this.onChange});
-  final bool annual;
-  final ValueChanged<bool> onChange;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: scheme.outline.withValues(alpha: 0.22)),
-      ),
-      child: Stack(
-        children: [
-          AnimatedAlign(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            alignment: annual ? Alignment.centerLeft : Alignment.centerRight,
-            child: FractionallySizedBox(
-              widthFactor: 0.5,
-              child: Container(
-                height: 42,
-                decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(999),
-                  border:
-                      Border.all(color: scheme.primary.withValues(alpha: 0.18)),
+          }),
+          const SizedBox(height: 20),
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                    'You cannot start a trial or purchase a plan on this website.'),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => context.go(AppRoutes.login),
+                  child: const Text('View account access options'),
                 ),
-              ),
+              ],
             ),
           ),
-          Row(
-            children: [
-              Expanded(
-                child: _BillingToggleButton(
-                  label: 'Annual',
-                  isActive: annual,
-                  onTap: () => onChange(true),
-                ),
-              ),
-              Expanded(
-                child: _BillingToggleButton(
-                  label: 'Monthly',
-                  isActive: !annual,
-                  onTap: () => onChange(false),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _BillingToggleButton extends StatefulWidget {
-  const _BillingToggleButton(
-      {required this.label, required this.isActive, required this.onTap});
-  final String label;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  @override
-  State<_BillingToggleButton> createState() => _BillingToggleButtonState();
-}
-
-class _BillingToggleButtonState extends State<_BillingToggleButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final fg = widget.isActive
-        ? scheme.primary
-        : scheme.onSurface.withValues(alpha: 0.82);
-    final pressedBg = scheme.surfaceContainerHighest.withValues(alpha: 0.18);
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapCancel: () => setState(() => _pressed = false),
-      onTap: () {
-        setState(() => _pressed = false);
-        widget.onTap();
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 140),
-        curve: Curves.easeOut,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: _pressed && !widget.isActive ? pressedBg : Colors.transparent,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Text(widget.label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: fg, fontWeight: FontWeight.w900)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _IncludedItem extends StatelessWidget {
-  const _IncludedItem(
-      {required this.icon, required this.title, required this.body});
-  final IconData icon;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: scheme.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: scheme.outline.withValues(alpha: 0.18)),
-          ),
-          child: Icon(icon, color: scheme.primary, size: 20),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 6),
-              Text(body,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurface.withValues(alpha: 0.72),
-                      height: 1.5)),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _IncludedGrid extends StatelessWidget {
-  const _IncludedGrid({required this.columns, required this.children});
-  final int columns;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final gap = 14.0;
-    if (columns <= 1) {
-      return Column(
-        children: [
-          for (final c in children) ...[
-            c,
-            const SizedBox(height: 14),
-          ],
         ],
       );
-    }
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = (c.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final child in children) SizedBox(width: w, child: child),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _MiniValueChip extends StatelessWidget {
-  const _MiniValueChip({required this.icon, required this.label});
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: scheme.surface.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: scheme.outline.withValues(alpha: 0.18)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: scheme.primary),
-          const SizedBox(width: 8),
-          Text(label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelSmall
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-        ],
-      ),
-    );
-  }
-}
-
-class _PricingGrid extends StatelessWidget {
-  const _PricingGrid({required this.columns, required this.children});
-  final int columns;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final gap = 14.0;
-    if (columns <= 1) {
-      return Column(
-        children: [
-          for (final c in children) ...[
-            c,
-            const SizedBox(height: 14),
-          ],
-        ],
-      );
-    }
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = (c.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final child in children) SizedBox(width: w, child: child),
-          ],
-        );
-      },
-    );
-  }
 }

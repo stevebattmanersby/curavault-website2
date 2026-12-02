@@ -25,7 +25,11 @@ class AppRouter {
         initialLocation: initialLocation,
         routes: [
           ShellRoute(
-            builder: (context, state, child) => SiteShell(child: child),
+            builder: (context, state, child) => Title(
+              title: AppRoutes.pageTitle(state.uri.path),
+              color: const Color(0xFF102227),
+              child: SiteShell(child: child),
+            ),
             routes: [
               GoRoute(
                 path: AppRoutes.home,
@@ -130,32 +134,42 @@ class AppRouter {
           ),
         ],
         errorPageBuilder: (context, state) => MaterialPage(
-          child: Scaffold(
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Page not found',
-                          style: Theme.of(context).textTheme.headlineSmall),
-                      const SizedBox(height: 8),
-                      Text(
-                        'The page you requested does not exist.',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: () => context.go(AppRoutes.home),
-                        child: const Text('Go to Home'),
-                      ),
-                    ],
+          child: Title(
+            title: 'Page not found | CuraVault',
+            color: const Color(0xFF102227),
+            child: Scaffold(
+              body: SafeArea(
+                  child: Center(
+                      child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Semantics(
+                            header: true,
+                            child: Text('Page not found',
+                                style:
+                                    Theme.of(context).textTheme.headlineSmall)),
+                        const SizedBox(height: 8),
+                        Text(
+                          'The page you requested does not exist.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          autofocus: true,
+                          onPressed: () => context.go(AppRoutes.home),
+                          child: const Text('Go to Home'),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ))),
             ),
           ),
         ),
@@ -179,4 +193,26 @@ class AppRoutes {
   static const String billingCancel = '/billing/cancel';
   static const String resetPassword = '/reset-password';
   static const String login = '/login';
+
+  static String pageTitle(String path) {
+    final title = switch (path) {
+      features => 'Features',
+      howItWorks => 'How it works',
+      pricing => 'Pricing',
+      security => 'Security and privacy',
+      faq => 'Frequently asked questions',
+      support => 'Support',
+      contact => 'Contact',
+      privacy => 'Privacy notice',
+      deleteAccount => 'Account deletion',
+      terms => 'Terms',
+      dataRequest => 'Privacy requests',
+      billingSuccess => 'Checkout return',
+      billingCancel => 'Checkout interrupted',
+      resetPassword => 'Reset password',
+      login => 'Web account access',
+      _ => 'Personal health records',
+    };
+    return '$title | CuraVault';
+  }
 }

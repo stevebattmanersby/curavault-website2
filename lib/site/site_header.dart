@@ -27,7 +27,8 @@ class SiteHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final isCompact = width < 1400;
+    final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final isCompact = width < 1100 * textScale;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
@@ -48,11 +49,10 @@ class SiteHeader extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 1440),
               child: Row(
                 children: [
-                  if (isCompact)
-                    Flexible(child: _BrandMark(onTap: onLogoTap))
-                  else
-                    _BrandMark(onTap: onLogoTap),
-                  const Spacer(),
+                  Expanded(
+                      child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: _BrandMark(onTap: onLogoTap))),
                   if (!isCompact) ...[
                     for (final item in _primaryNav)
                       Padding(
@@ -75,7 +75,7 @@ class SiteHeader extends StatelessWidget {
                       key: const ValueKey('site-header-login'),
                       onPressed: () => onNavTap(AppRoutes.login),
                       icon: Icon(Icons.login_rounded, color: scheme.onPrimary),
-                      label: const Text('Log in'),
+                      label: const Text('Web access'),
                     ),
                   ] else ...[
                     _MobileMenuButton(
@@ -98,54 +98,69 @@ class _BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return InkWell(
+    return Semantics(
+      label: 'CuraVault home',
+      excludeSemantics: true,
+      button: true,
       onTap: onTap,
-      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: scheme.primary.withValues(alpha: 0.28)),
-              boxShadow: [
-                BoxShadow(
-                  color: scheme.primary.withValues(alpha: 0.22),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
+      child: TextButton(
+        onPressed: onTap,
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.onSurface,
+          padding: const EdgeInsets.all(4),
+        ).copyWith(
+          side: WidgetStateProperty.resolveWith((states) => BorderSide(
+              color: states.contains(WidgetState.focused)
+                  ? scheme.primary
+                  : Colors.transparent,
+              width: 2)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border:
+                    Border.all(color: scheme.primary.withValues(alpha: 0.28)),
+                boxShadow: [
+                  BoxShadow(
+                    color: scheme.primary.withValues(alpha: 0.22),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(11),
+                child: Image.asset(
+                  'assets/icons/curavault_logo.png',
+                  key: const ValueKey('site-brand-logo'),
+                  fit: BoxFit.cover,
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(11),
-              child: Image.asset(
-                'assets/icons/curavault_logo.png',
-                key: const ValueKey('site-brand-logo'),
-                fit: BoxFit.cover,
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('CuraVault',
-                    style: context.textStyles.titleMedium?.copyWith(
-                        letterSpacing: -0.1, fontWeight: FontWeight.w700)),
-                Text(
-                  'Personal health records',
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                  style: context.textStyles.labelSmall?.copyWith(
-                      color: scheme.onSurface.withValues(alpha: 0.65)),
-                ),
-              ],
+            const SizedBox(width: 10),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('CuraVault',
+                      softWrap: true,
+                      style: context.textStyles.titleMedium?.copyWith(
+                          letterSpacing: -0.1, fontWeight: FontWeight.w700)),
+                  Text(
+                    'Personal health records',
+                    style: context.textStyles.labelSmall?.copyWith(
+                        color: scheme.onSurface.withValues(alpha: 0.65)),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -164,11 +179,13 @@ class _MobileMenuButton extends StatelessWidget {
         final route = await showModalBottomSheet<String>(
           context: context,
           showDragHandle: true,
+          requestFocus: true,
+          useSafeArea: true,
           isScrollControlled: true,
           backgroundColor: scheme.surfaceContainerHighest,
           builder: (context) => _MobileMenuSheet(activePath: activePath),
         );
-        if (route != null) onNavTap(route);
+        if (route != null && context.mounted) onNavTap(route);
       },
       icon: Icon(Icons.menu, color: scheme.onSurface),
       tooltip: 'Menu',
@@ -182,13 +199,12 @@ class _MobileMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final items = <_NavItem>[
       const _NavItem('Home', AppRoutes.home),
       ...SiteHeader._primaryNav,
       const _NavItem('Support', AppRoutes.support),
       const _NavItem('Contact', AppRoutes.contact),
-      const _NavItem('Log in', AppRoutes.login),
+      const _NavItem('Web access', AppRoutes.login),
       const _NavItem('Privacy Policy', AppRoutes.privacy),
     ];
     return SafeArea(
@@ -198,11 +214,19 @@ class _MobileMenuSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Navigate',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Row(
+              children: [
+                Expanded(
+                    child: Semantics(
+                        header: true, child: const Text('Navigation'))),
+                IconButton(
+                  autofocus: true,
+                  tooltip: 'Close menu',
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             for (final item in items)
               _MobileMenuRow(
@@ -212,15 +236,6 @@ class _MobileMenuSheet extends StatelessWidget {
                 isPrimary: item.route == AppRoutes.login,
                 onTap: () => Navigator.of(context).pop(item.route),
               ),
-            const SizedBox(height: 6),
-            Text(
-              'Privacy-first • Security-minded',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
-              textAlign: TextAlign.center,
-            ),
           ],
         ),
       ),
@@ -228,7 +243,7 @@ class _MobileMenuSheet extends StatelessWidget {
   }
 }
 
-class _MobileMenuRow extends StatefulWidget {
+class _MobileMenuRow extends StatelessWidget {
   const _MobileMenuRow(
       {super.key,
       required this.label,
@@ -241,47 +256,44 @@ class _MobileMenuRow extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_MobileMenuRow> createState() => _MobileMenuRowState();
-}
-
-class _MobileMenuRowState extends State<_MobileMenuRow> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: GestureDetector(
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-          decoration: BoxDecoration(
-            color: widget.isActive || widget.isPrimary
+      child: Semantics(
+        selected: isActive ? true : null,
+        child: TextButton(
+          onPressed: onTap,
+          style: TextButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            backgroundColor: isActive || isPrimary
                 ? scheme.primary.withValues(alpha: 0.10)
-                : scheme.surfaceContainerHighest
-                    .withValues(alpha: _pressed ? 0.50 : 0.30),
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            border: Border.all(color: scheme.outline.withValues(alpha: 0.20)),
-          ),
+                : scheme.surfaceContainerHighest,
+            foregroundColor: isPrimary ? scheme.primary : scheme.onSurface,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.lg)),
+          ).copyWith(
+              side: WidgetStateProperty.resolveWith((states) => BorderSide(
+                    color: states.contains(WidgetState.focused)
+                        ? scheme.primary
+                        : scheme.outlineVariant,
+                    width: 2,
+                  ))),
           child: Row(
             children: [
               Expanded(
                 child: Text(
-                  widget.label,
+                  label,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: widget.isPrimary ? scheme.primary : null,
-                        fontWeight: widget.isPrimary ? FontWeight.w700 : null,
+                        color: isPrimary ? scheme.primary : null,
+                        fontWeight: isPrimary ? FontWeight.w700 : null,
                       ),
                 ),
               ),
               Icon(
-                widget.isPrimary ? Icons.login_rounded : Icons.chevron_right,
-                color: widget.isPrimary
+                isPrimary ? Icons.login_rounded : Icons.chevron_right,
+                color: isPrimary
                     ? scheme.primary
                     : scheme.onSurface.withValues(alpha: 0.70),
               ),
