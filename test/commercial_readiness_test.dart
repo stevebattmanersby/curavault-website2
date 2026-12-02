@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole, Tristate;
+
 import 'package:curavault_website/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,6 +60,12 @@ void main() {
     expect(find.text('Purchase a plan'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'Page content');
+    final landmark = tester.getSemantics(find.bySemanticsLabel('Page content'));
+    final semantics = landmark.getSemanticsData();
+    expect(semantics.role, SemanticsRole.main);
+    expect(semantics.flagsCollection.isFocused, Tristate.isTrue);
+    expect(semantics.label, 'Page content');
+    expect(find.bySemanticsLabel('Purchase a plan'), findsOneWidget);
     expect(
         find.byWidgetPredicate((widget) =>
             widget is Title &&
