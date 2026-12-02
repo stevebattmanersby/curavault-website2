@@ -7,6 +7,36 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+      'the brand control exposes keyboard focus to assistive technology',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SiteHeader(
+          activePath: AppRoutes.home,
+          onLogoTap: () {},
+          onNavTap: (_) {},
+        ),
+      ),
+    ));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('CuraVault home')),
+      matchesSemantics(
+        label: 'CuraVault home',
+        isButton: true,
+        isFocusable: true,
+        isFocused: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasFocusAction: true,
+        hasTapAction: true,
+      ),
+    );
+  });
+
   test('navigation text and filled-button colors meet 4.5:1 contrast', () {
     double contrast(Color first, Color second) {
       final values = [first.computeLuminance(), second.computeLuminance()]
