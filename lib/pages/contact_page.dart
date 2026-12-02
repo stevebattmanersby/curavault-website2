@@ -26,7 +26,6 @@ class _ContactPageState extends State<ContactPage> {
   }
 
   void _submit() {
-    debugPrint('Contact form submitted (static placeholder): name=${_name.text}, email=${_email.text}');
     setState(() => _submitted = true);
   }
 
@@ -35,7 +34,8 @@ class _ContactPageState extends State<ContactPage> {
     final scheme = Theme.of(context).colorScheme;
     return MarketingPage(
       title: 'Contact',
-      lead: 'This form is a static placeholder — it does not send messages yet. We can wire it later to an email service or backend.',
+      lead:
+          'This form is a static placeholder — it does not send messages yet. We can wire it later to an email service or backend.',
       children: [
         LayoutBuilder(
           builder: (context, c) {
@@ -44,7 +44,13 @@ class _ContactPageState extends State<ContactPage> {
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: _ContactForm(submitted: _submitted, name: _name, email: _email, message: _message, onSubmit: _submit)),
+                      Expanded(
+                          child: _ContactForm(
+                              submitted: _submitted,
+                              name: _name,
+                              email: _email,
+                              message: _message,
+                              onSubmit: _submit)),
                       const SizedBox(width: 14),
                       const Expanded(child: _ContactAside()),
                     ],
@@ -52,7 +58,12 @@ class _ContactPageState extends State<ContactPage> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _ContactForm(submitted: _submitted, name: _name, email: _email, message: _message, onSubmit: _submit),
+                      _ContactForm(
+                          submitted: _submitted,
+                          name: _name,
+                          email: _email,
+                          message: _message,
+                          onSubmit: _submit),
                       const SizedBox(height: 14),
                       const _ContactAside(),
                     ],
@@ -62,7 +73,10 @@ class _ContactPageState extends State<ContactPage> {
         const SizedBox(height: 18),
         Text(
           'If you need a data request or privacy rights request, use the dedicated page instead.',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.70)),
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall
+              ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.70)),
         ),
       ],
     );
@@ -91,7 +105,11 @@ class _ContactForm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Send a message', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+          Text('Send a message',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
           if (submitted)
             Container(
@@ -99,7 +117,8 @@ class _ContactForm extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
                 color: scheme.primary.withValues(alpha: 0.10),
-                border: Border.all(color: scheme.primary.withValues(alpha: 0.20)),
+                border:
+                    Border.all(color: scheme.primary.withValues(alpha: 0.20)),
               ),
               child: Row(
                 children: [
@@ -108,7 +127,10 @@ class _ContactForm extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'Submitted (placeholder). No message was actually sent.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -146,7 +168,10 @@ class _ContactForm extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             'Don’t include highly sensitive information in this placeholder form.',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
           ),
         ],
       ),
@@ -164,11 +189,16 @@ class _ContactAside extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Support', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+          Text('Support',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           Text(
             'When connected, this area can include response times, support channels, or a help center link.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.55),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurface.withValues(alpha: 0.72), height: 1.55),
           ),
           const SizedBox(height: 14),
           Container(
@@ -185,7 +215,10 @@ class _ContactAside extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Typical response time: TBD',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -193,8 +226,13 @@ class _ContactAside extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            kIsWeb ? 'You’re viewing the web build.' : 'You’re viewing a Flutter build.',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
+            kIsWeb
+                ? 'You’re viewing the web build.'
+                : 'You’re viewing a Flutter build.',
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
           ),
         ],
       ),

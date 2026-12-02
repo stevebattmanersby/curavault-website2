@@ -27,19 +27,9 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final annualSaveLabel = 'Save ~15%';
-
-    String p(String monthly) {
-      if (!_annual) return monthly;
-      final value = double.tryParse(monthly.replaceAll(RegExp(r'[^0-9.]'), ''));
-      if (value == null) return monthly;
-      final annual = (value * 12 * 0.85);
-      return '\$${annual.toStringAsFixed(0)} / year';
-    }
-
     return MarketingPage(
       title: 'Pricing',
-      lead: 'Clear, calm pricing for families and carers. This is a static preview — we can wire billing later.',
+      lead: 'Plan details and pricing are being finalised.',
       children: [
         LayoutBuilder(
           builder: (context, c) {
@@ -49,20 +39,29 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Choose what fits your household', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.3)),
+                  Text('Choose what fits your household',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w900, letterSpacing: -0.3)),
                   const SizedBox(height: 10),
                   Text(
-                    'Start free, then upgrade when you need multiple profiles, sharing, and carer workflows. Your data stays yours — pricing is simple and transparent.',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurface.withValues(alpha: 0.76), height: 1.55),
+                    'Explore the planned options for individuals, families and carers. Prices and plan features will be confirmed before launch.',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: scheme.onSurface.withValues(alpha: 0.76),
+                        height: 1.55),
                   ),
                   const SizedBox(height: 14),
                   Wrap(
                     spacing: 10,
                     runSpacing: 10,
                     children: const [
-                      _MiniValueChip(icon: Icons.shield_outlined, label: 'Privacy-first'),
-                      _MiniValueChip(icon: Icons.lock_outline, label: 'Encryption-focused'),
-                      _MiniValueChip(icon: Icons.file_present_outlined, label: 'Export-ready'),
+                      _MiniValueChip(
+                          icon: Icons.shield_outlined, label: 'Privacy-first'),
+                      _MiniValueChip(
+                          icon: Icons.lock_outline,
+                          label: 'Encryption-focused'),
+                      _MiniValueChip(
+                          icon: Icons.file_present_outlined,
+                          label: 'Export-ready'),
                     ],
                   ),
                 ],
@@ -73,19 +72,22 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Billing', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                  Text('Billing',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w900)),
                   const SizedBox(height: 10),
                   _BillingToggle(
                     annual: _annual,
-                    saveLabel: annualSaveLabel,
                     onChange: (v) => setState(() => _annual = v),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    _annual
-                        ? 'Annual billing is shown as a single yearly amount (placeholder) to match the app-style clarity.'
-                        : 'Monthly billing is shown per month (placeholder).',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.5),
+                    'Billing options and prices are yet to be confirmed.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurface.withValues(alpha: 0.72),
+                        height: 1.5),
                   ),
                 ],
               ),
@@ -116,54 +118,31 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
         LayoutBuilder(
           builder: (context, c) {
             final cols = c.maxWidth >= 980 ? 3 : 1;
-            final familyMonthly = '\$6 / month';
-            final careMonthly = '\$12 / month';
-
-            String family = _annual ? p(familyMonthly) : familyMonthly;
-            String care = _annual ? p(careMonthly) : careMonthly;
-            if (_annual) {
-              family = '$family  •  billed annually';
-              care = '$care  •  billed annually';
-            }
-
             final cards = [
               PricingPlanCard(
                 leadingIcon: Icons.lock_outline,
                 name: 'Starter',
-                priceLabel: 'Free',
-                tagline: 'A calm start for organising essential records.',
-                bullets: const [
-                  'Single profile',
-                  'Document vault basics',
-                  'Manual export (PDF)',
-                ],
-                ctaLabel: 'Get updates',
+                priceLabel: 'To be confirmed',
+                tagline: 'Plan details are being finalised.',
+                bullets: const ['Plan features to be confirmed'],
+                ctaLabel: 'Contact',
+                onCta: () => context.go(AppRoutes.contact),
+              ),
+              PricingPlanCard(
+                leadingIcon: Icons.health_and_safety_outlined,
+                name: 'Plus',
+                priceLabel: 'To be confirmed',
+                tagline: 'Plan details are being finalised.',
+                bullets: const ['Plan features to be confirmed'],
+                ctaLabel: 'Contact',
                 onCta: () => context.go(AppRoutes.contact),
               ),
               PricingPlanCard(
                 leadingIcon: Icons.people_alt_outlined,
                 name: 'Family',
-                priceLabel: family,
-                tagline: 'For households managing multiple people and shared records.',
-                bullets: const [
-                  'Multiple profiles',
-                  'Sharing controls (planned)',
-                  'Priority support (planned)',
-                ],
-                isFeatured: true,
-                ctaLabel: 'Upgrade',
-                onCta: () => context.go(AppRoutes.contact),
-              ),
-              PricingPlanCard(
-                leadingIcon: Icons.health_and_safety_outlined,
-                name: 'Care',
-                priceLabel: care,
-                tagline: 'For carers coordinating records, appointments, and notes.',
-                bullets: const [
-                  'Multiple profiles',
-                  'Care team access (planned)',
-                  'Audit notes (planned)',
-                ],
+                priceLabel: 'To be confirmed',
+                tagline: 'Plan details are being finalised.',
+                bullets: const ['Plan features to be confirmed'],
                 ctaLabel: 'Talk to us',
                 onCta: () => context.go(AppRoutes.contact),
               ),
@@ -176,18 +155,45 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('All plans include', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+              Text('Features',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, c) {
                   final cols = c.maxWidth >= 920 ? 3 : 1;
                   final items = const [
-                    _IncludedItem(icon: Icons.enhanced_encryption, title: 'Secure by design', body: 'Encryption-focused architecture and careful defaults.'),
-                    _IncludedItem(icon: Icons.folder_open, title: 'Fast organisation', body: 'Store, tag, and retrieve documents when you need them.'),
-                    _IncludedItem(icon: Icons.download, title: 'Export anytime', body: 'Portable exports so you’re never locked in.'),
-                    _IncludedItem(icon: Icons.manage_accounts_outlined, title: 'Profiles', body: 'Built for individuals now, expanding to family & carers.'),
-                    _IncludedItem(icon: Icons.help_outline, title: 'Human support', body: 'Clear help content and a direct contact channel.'),
-                    _IncludedItem(icon: Icons.policy_outlined, title: 'Privacy-first', body: 'Designed to respect sensitive health information.'),
+                    _IncludedItem(
+                        icon: Icons.enhanced_encryption,
+                        title: 'Secure by design',
+                        body:
+                            'Encryption-focused architecture and careful defaults.'),
+                    _IncludedItem(
+                        icon: Icons.folder_open,
+                        title: 'Fast organisation',
+                        body:
+                            'Store, tag, and retrieve documents when you need them.'),
+                    _IncludedItem(
+                        icon: Icons.download,
+                        title: 'Export anytime',
+                        body: 'Portable exports so you’re never locked in.'),
+                    _IncludedItem(
+                        icon: Icons.manage_accounts_outlined,
+                        title: 'Profiles',
+                        body:
+                            'Built for individuals now, expanding to family & carers.'),
+                    _IncludedItem(
+                        icon: Icons.help_outline,
+                        title: 'Human support',
+                        body:
+                            'Support details will be confirmed before launch.'),
+                    _IncludedItem(
+                        icon: Icons.policy_outlined,
+                        title: 'Privacy-first',
+                        body:
+                            'Designed to respect sensitive health information.'),
                   ];
                   return _IncludedGrid(columns: cols, children: items);
                 },
@@ -200,11 +206,17 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('What you’re paying for', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+              Text('About billing',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 10),
               Text(
-                'This website is currently static — no billing, Stripe, newsletter, or login is connected yet. When you’re ready, we can add a real checkout flow and account system.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.74), height: 1.55),
+                'Plan details and checkout options will be confirmed before launch.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurface.withValues(alpha: 0.74),
+                    height: 1.55),
               ),
               const SizedBox(height: 12),
               Wrap(
@@ -232,10 +244,9 @@ class _PricingPageBodyState extends State<_PricingPageBody> {
 }
 
 class _BillingToggle extends StatelessWidget {
-  const _BillingToggle({required this.annual, required this.onChange, required this.saveLabel});
+  const _BillingToggle({required this.annual, required this.onChange});
   final bool annual;
   final ValueChanged<bool> onChange;
-  final String saveLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -260,7 +271,8 @@ class _BillingToggle extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: scheme.primary.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: scheme.primary.withValues(alpha: 0.18)),
+                  border:
+                      Border.all(color: scheme.primary.withValues(alpha: 0.18)),
                 ),
               ),
             ),
@@ -270,7 +282,6 @@ class _BillingToggle extends StatelessWidget {
               Expanded(
                 child: _BillingToggleButton(
                   label: 'Annual',
-                  trailing: saveLabel,
                   isActive: annual,
                   onTap: () => onChange(true),
                 ),
@@ -291,11 +302,11 @@ class _BillingToggle extends StatelessWidget {
 }
 
 class _BillingToggleButton extends StatefulWidget {
-  const _BillingToggleButton({required this.label, required this.isActive, required this.onTap, this.trailing});
+  const _BillingToggleButton(
+      {required this.label, required this.isActive, required this.onTap});
   final String label;
   final bool isActive;
   final VoidCallback onTap;
-  final String? trailing;
 
   @override
   State<_BillingToggleButton> createState() => _BillingToggleButtonState();
@@ -307,7 +318,9 @@ class _BillingToggleButtonState extends State<_BillingToggleButton> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final fg = widget.isActive ? scheme.primary : scheme.onSurface.withValues(alpha: 0.82);
+    final fg = widget.isActive
+        ? scheme.primary
+        : scheme.onSurface.withValues(alpha: 0.82);
     final pressedBg = scheme.surfaceContainerHighest.withValues(alpha: 0.18);
 
     return GestureDetector(
@@ -330,19 +343,11 @@ class _BillingToggleButtonState extends State<_BillingToggleButton> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
           children: [
-            Text(widget.label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg, fontWeight: FontWeight.w900)),
-            if (widget.trailing != null) ...[
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: scheme.outline.withValues(alpha: 0.20)),
-                ),
-                child: Text(widget.trailing!, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.76), fontWeight: FontWeight.w900)),
-              ),
-            ],
+            Text(widget.label,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge
+                    ?.copyWith(color: fg, fontWeight: FontWeight.w900)),
           ],
         ),
       ),
@@ -351,7 +356,8 @@ class _BillingToggleButtonState extends State<_BillingToggleButton> {
 }
 
 class _IncludedItem extends StatelessWidget {
-  const _IncludedItem({required this.icon, required this.title, required this.body});
+  const _IncludedItem(
+      {required this.icon, required this.title, required this.body});
   final IconData icon;
   final String title;
   final String body;
@@ -377,9 +383,16 @@ class _IncludedItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900)),
+              Text(title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 6),
-              Text(body, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.5)),
+              Text(body,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurface.withValues(alpha: 0.72),
+                      height: 1.5)),
             ],
           ),
         ),
@@ -441,7 +454,11 @@ class _MiniValueChip extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: scheme.primary),
           const SizedBox(width: 8),
-          Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
+          Text(label,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall
+                  ?.copyWith(fontWeight: FontWeight.w700)),
         ],
       ),
     );
