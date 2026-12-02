@@ -17,14 +17,22 @@ class SiteShell extends StatefulWidget {
 
 class _SiteShellState extends State<SiteShell> {
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _pageFocus = FocusNode(debugLabel: 'Page content');
+  String? _currentPath;
 
   @override
   void dispose() {
+    _pageFocus.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
   void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(0);
+      return;
+    }
     _scrollController.animateTo(
       0,
       duration: const Duration(milliseconds: 450),
@@ -34,6 +42,15 @@ class _SiteShellState extends State<SiteShell> {
 
   @override
   Widget build(BuildContext context) {
+    final path = GoRouterState.of(context).uri.path;
+    if (_currentPath != null && _currentPath != path) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _currentPath != path) return;
+        if (_scrollController.hasClients) _scrollController.jumpTo(0);
+        _pageFocus.requestFocus();
+      });
+    }
+    _currentPath = path;
     final scheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
@@ -46,7 +63,8 @@ class _SiteShellState extends State<SiteShell> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    scheme.surfaceContainerHighest.withValues(alpha: isDark ? 0.34 : 0.60),
+                    scheme.surfaceContainerHighest
+                        .withValues(alpha: isDark ? 0.34 : 0.60),
                     scheme.surface.withValues(alpha: 0.00),
                     scheme.surface.withValues(alpha: 0.00),
                     scheme.tertiary.withValues(alpha: isDark ? 0.08 : 0.16),
@@ -60,7 +78,7 @@ class _SiteShellState extends State<SiteShell> {
             slivers: [
               SliverToBoxAdapter(
                 child: SiteHeader(
-                  activePath: GoRouterState.of(context).uri.path,
+                  activePath: path,
                   onLogoTap: () {
                     if (GoRouterState.of(context).uri.path == AppRoutes.home) {
                       _scrollToTop();
@@ -78,11 +96,10 @@ class _SiteShellState extends State<SiteShell> {
                 ),
               ),
               SliverToBoxAdapter(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 240),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  child: KeyedSubtree(key: ValueKey(GoRouterState.of(context).uri.path), child: widget.child),
+                child: Focus(
+                  focusNode: _pageFocus,
+                  skipTraversal: true,
+                  child: widget.child,
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
@@ -94,8 +111,12 @@ class _SiteShellState extends State<SiteShell> {
       floatingActionButton: MediaQuery.sizeOf(context).width >= 700
           ? null
           : FloatingActionButton.small(
+              tooltip: 'Back to top',
               onPressed: _scrollToTop,
-              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: isDark ? 0.85 : 1.0),
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .surfaceContainerHighest
+                  .withValues(alpha: isDark ? 0.85 : 1.0),
               foregroundColor: Theme.of(context).colorScheme.onSurface,
               child: const Icon(Icons.arrow_upward),
             ),

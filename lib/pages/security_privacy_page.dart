@@ -14,7 +14,7 @@ class SecurityPrivacyPage extends StatelessWidget {
     return MarketingPage(
       title: 'Security & Privacy',
       lead:
-          'We aim to be privacy-first and designed with security in mind. Specific security, legal, and compliance statements should be reviewed by qualified professionals.',
+          'Security and privacy information for the marketing website. Consumer service disclosures are pending verification.',
       children: [
         LayoutBuilder(
           builder: (context, c) {
@@ -25,22 +25,24 @@ class SecurityPrivacyPage extends StatelessWidget {
                 FeatureTile(
                   icon: Icons.shield_outlined,
                   title: 'Security-minded approach',
-                  body: 'Threat modeling, least-privilege access, and careful handling of data paths are part of the intended design.',
+                  body: 'Product security disclosures are pending review.',
                 ),
                 FeatureTile(
                   icon: Icons.visibility_off_outlined,
-                  title: 'Privacy-first product decisions',
-                  body: 'We prioritize reducing data exposure and avoiding unnecessary collection wherever possible.',
+                  title: 'Website privacy',
+                  body:
+                      'This marketing website has no contact or privacy request form.',
                 ),
                 FeatureTile(
                   icon: Icons.manage_accounts_outlined,
-                  title: 'User control',
-                  body: 'Clear controls for what you store, what you export, and what you choose to share.',
+                  title: 'Privacy requests',
+                  body: 'See which privacy request channels are available.',
                 ),
                 FeatureTile(
                   icon: Icons.policy_outlined,
                   title: 'Policy clarity',
-                  body: 'Policies should be written in plain language and updated as the product evolves.',
+                  body:
+                      'The reviewed consumer privacy notice and terms are pending.',
                 ),
               ],
             );
@@ -51,11 +53,17 @@ class SecurityPrivacyPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Avoiding unverified claims', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('Privacy information',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
               Text(
-                'This website intentionally avoids claims like “HIPAA compliant” unless verified and reviewed. We use careful wording such as “privacy-first” and “designed with security in mind”.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.55),
+                'Read the status of the privacy notice and verified contact channel.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurface.withValues(alpha: 0.72),
+                    height: 1.55),
               ),
               const SizedBox(height: 12),
               Wrap(

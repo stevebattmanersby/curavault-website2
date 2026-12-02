@@ -13,19 +13,33 @@ class SupportPage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return MarketingPage(
       title: 'Support',
-      lead: 'Help docs and support flows can be added here. For now, this is a static placeholder.',
+      lead: 'General help topics and information about support availability.',
       children: [
         SubtleTintPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Suggested support topics', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('Suggested support topics',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
-              _TopicRow(icon: Icons.upload_file_outlined, title: 'Uploading documents', body: 'How to add, rename, and categorize records.'),
+              _TopicRow(
+                  icon: Icons.upload_file_outlined,
+                  title: 'Uploading documents',
+                  body: 'How to add, rename, and categorize records.'),
               const SizedBox(height: 10),
-              _TopicRow(icon: Icons.share_outlined, title: 'Sharing safely', body: 'How to share a targeted set of documents.'),
+              _TopicRow(
+                  icon: Icons.share_outlined,
+                  title: 'Sharing safely',
+                  body: 'How to share a targeted set of documents.'),
               const SizedBox(height: 10),
-              _TopicRow(icon: Icons.lock_outline, title: 'Privacy & settings', body: 'How to understand privacy controls and device security.'),
+              _TopicRow(
+                  icon: Icons.lock_outline,
+                  title: 'Privacy & settings',
+                  body:
+                      'How to understand privacy controls and device security.'),
               const SizedBox(height: 14),
               Wrap(
                 spacing: 10,
@@ -33,7 +47,7 @@ class SupportPage extends StatelessWidget {
                 children: [
                   FilledButton(
                     onPressed: () => context.go(AppRoutes.contact),
-                    child: const Text('Contact support'),
+                    child: const Text('View contact availability'),
                   ),
                   OutlinedButton(
                     onPressed: () => context.go(AppRoutes.faq),
@@ -43,8 +57,11 @@ class SupportPage extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                'Note: these are placeholder items until a real help center is connected.',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
+                'A monitored support channel has yet to be verified for this website.',
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.65)),
               ),
             ],
           ),
@@ -55,7 +72,8 @@ class SupportPage extends StatelessWidget {
 }
 
 class _TopicRow extends StatelessWidget {
-  const _TopicRow({required this.icon, required this.title, required this.body});
+  const _TopicRow(
+      {required this.icon, required this.title, required this.body});
   final IconData icon;
   final String title;
   final String body;
@@ -79,9 +97,16 @@ class _TopicRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                Text(title,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text(body, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.5)),
+                Text(body,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurface.withValues(alpha: 0.72),
+                        height: 1.5)),
               ],
             ),
           ),

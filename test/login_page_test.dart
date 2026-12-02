@@ -77,7 +77,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('desktop header uses secondary Contact and primary Log in CTAs',
+  testWidgets(
+      'desktop header uses secondary Contact and primary Web access CTAs',
       (tester) async {
     final selectedRoutes = await pumpHeader(
       tester,
@@ -104,7 +105,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('mobile menu exposes Log in without overflow', (tester) async {
+  testWidgets('mobile menu exposes Web access without overflow',
+      (tester) async {
     final selectedRoutes = await pumpHeader(
       tester,
       size: const Size(390, 844),
@@ -115,7 +117,7 @@ void main() {
 
     final loginItem = find.byKey(const ValueKey('mobile-nav-/login'));
     expect(loginItem, findsOneWidget);
-    expect(find.descendant(of: loginItem, matching: find.text('Log in')),
+    expect(find.descendant(of: loginItem, matching: find.text('Web access')),
         findsOneWidget);
     expect(tester.takeException(), isNull);
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:curavault_website/nav.dart';
+import 'package:curavault_website/site/site_link.dart';
 import 'package:curavault_website/theme.dart';
 
 class SiteFooter extends StatelessWidget {
@@ -96,11 +97,6 @@ class SiteFooter extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: scheme.onSurface.withValues(alpha: 0.65)),
                   ),
-                  Text(
-                    'Privacy-first • Security-minded',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.65)),
-                  ),
                 ],
               ),
             ],
@@ -124,50 +120,20 @@ class _FooterColumn extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: scheme.onSurface, fontWeight: FontWeight.w700)),
+          Semantics(
+              header: true,
+              child: Text(title,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface, fontWeight: FontWeight.w700))),
           const SizedBox(height: 10),
           for (final link in links)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _FooterLinkRow(link: link),
+            SiteLink(
+              label: link.label,
+              compact: true,
+              isActive: GoRouterState.of(context).uri.path == link.route,
+              onTap: () => context.go(link.route),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _FooterLinkRow extends StatefulWidget {
-  const _FooterLinkRow({required this.link});
-  final _FooterLink link;
-
-  @override
-  State<_FooterLinkRow> createState() => _FooterLinkRowState();
-}
-
-class _FooterLinkRowState extends State<_FooterLinkRow> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: () => context.go(widget.link.route),
-        child: AnimatedDefaultTextStyle(
-          duration: const Duration(milliseconds: 120),
-          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: _hover
-                    ? scheme.primary
-                    : scheme.onSurface.withValues(alpha: 0.70),
-                fontWeight: FontWeight.w600,
-              ),
-          child: Text(widget.link.label),
-        ),
       ),
     );
   }

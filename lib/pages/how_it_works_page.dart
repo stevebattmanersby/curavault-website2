@@ -15,28 +15,33 @@ class HowItWorksPage extends StatelessWidget {
       _Step(
         icon: Icons.upload_file_outlined,
         title: 'Capture & upload',
-        body: 'Add documents like referrals, test results, letters, prescriptions, and care plans.',
+        body:
+            'Add documents like referrals, test results, letters, prescriptions, and care plans.',
       ),
       _Step(
         icon: Icons.account_tree_outlined,
         title: 'Organize with structure',
-        body: 'Group by person, category, and date so information stays consistent over time.',
+        body:
+            'Group by person, category, and date so information stays consistent over time.',
       ),
       _Step(
         icon: Icons.search,
         title: 'Retrieve quickly',
-        body: 'Search and filter to find what’s needed before an appointment or during travel.',
+        body:
+            'Search and filter to find what’s needed before an appointment or during travel.',
       ),
       _Step(
         icon: Icons.share_outlined,
         title: 'Share intentionally',
-        body: 'Prepare a focused packet for a clinician or caregiver rather than sharing everything.',
+        body:
+            'Prepare a focused packet for a clinician or caregiver rather than sharing everything.',
       ),
     ];
 
     return MarketingPage(
       title: 'How It Works',
-      lead: 'A simple workflow that keeps documents tidy and accessible without turning your life into a filing cabinet.',
+      lead:
+          'A simple workflow that keeps documents tidy and accessible without turning your life into a filing cabinet.',
       children: [
         LayoutBuilder(
           builder: (context, c) {
@@ -49,11 +54,17 @@ class HowItWorksPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('A note on privacy & security', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('A note on privacy & security',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
               Text(
-                'We use careful wording on this website. CuraVault aims to be privacy-first and designed with security in mind, but any legal or compliance wording should be reviewed by qualified professionals.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.55),
+                'Account access and feature availability will be confirmed before commercial release.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurface.withValues(alpha: 0.72),
+                    height: 1.55),
               ),
               const SizedBox(height: 14),
               Wrap(
@@ -87,7 +98,8 @@ class _StepsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final gap = 14.0;
     final tiles = [
-      for (var i = 0; i < steps.length; i++) _StepCard(index: i + 1, step: steps[i]),
+      for (var i = 0; i < steps.length; i++)
+        _StepCard(index: i + 1, step: steps[i]),
     ];
     if (columns <= 1) {
       return Column(
@@ -144,13 +156,24 @@ class _StepCard extends StatelessWidget {
                 child: Icon(step.icon, color: scheme.primary),
               ),
               const SizedBox(width: 10),
-              Text('Step $index', style: Theme.of(context).textTheme.labelSmall?.copyWith(letterSpacing: 1.2, fontWeight: FontWeight.w900, color: scheme.primary)),
+              Text('Step $index',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      letterSpacing: 1.2,
+                      fontWeight: FontWeight.w900,
+                      color: scheme.primary)),
             ],
           ),
           const SizedBox(height: 12),
-          Text(step.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.2)),
+          Text(step.title,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.2)),
           const SizedBox(height: 8),
-          Text(step.body, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.55)),
+          Text(step.body,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurface.withValues(alpha: 0.72),
+                  height: 1.55)),
         ],
       ),
     );

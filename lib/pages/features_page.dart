@@ -13,7 +13,8 @@ class FeaturesPage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return MarketingPage(
       title: 'Features',
-      lead: 'A calm, structured way to keep important health documents ready when you need them.',
+      lead:
+          'Explore planned tools for organising personal health documents. This page does not confirm availability or plan inclusion.',
       children: [
         const FeatureShowcasePanel(),
         const SizedBox(height: 18),
@@ -42,32 +43,38 @@ class FeaturesPage extends StatelessWidget {
                 FeatureTile(
                   icon: Icons.account_tree_outlined,
                   title: 'Organize by person',
-                  body: 'Keep separate vaults for individuals, family members, or cared-for people.',
+                  body:
+                      'Keep separate vaults for individuals, family members, or cared-for people.',
                 ),
                 FeatureTile(
                   icon: Icons.label_outline,
                   title: 'Tags & categories',
-                  body: 'Use consistent categories for results, referrals, letters, imaging, insurance, and more.',
+                  body:
+                      'Use consistent categories for results, referrals, letters, imaging, insurance, and more.',
                 ),
                 FeatureTile(
                   icon: Icons.security,
                   title: 'Security-minded design',
-                  body: 'Designed with security in mind. Specific claims are subject to technical and legal review.',
+                  body:
+                      'Designed with security in mind. Specific claims are subject to technical and legal review.',
                 ),
                 FeatureTile(
                   icon: Icons.picture_as_pdf_outlined,
                   title: 'Scan & store (planned)',
-                  body: 'Capture documents from paper when needed. Keep a clear digital record over time.',
+                  body:
+                      'Capture documents from paper when needed. Keep a clear digital record over time.',
                 ),
                 FeatureTile(
                   icon: Icons.share_outlined,
                   title: 'Share a curated set',
-                  body: 'Export or share a targeted set of documents for an appointment or second opinion.',
+                  body:
+                      'Export or share a targeted set of documents for an appointment or second opinion.',
                 ),
                 FeatureTile(
                   icon: Icons.history,
                   title: 'Timeline view (planned)',
-                  body: 'A chronological view to see what happened and when — without digging through folders.',
+                  body:
+                      'A chronological view to see what happened and when — without digging through folders.',
                 ),
               ],
             );
@@ -81,11 +88,17 @@ class FeaturesPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Next: see it in context', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                    Text('Next: see it in context',
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleLarge
+                            ?.copyWith(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 8),
                     Text(
                       'Walk through the flow from capture → organization → retrieval → sharing.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72), height: 1.5),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: scheme.onSurface.withValues(alpha: 0.72),
+                          height: 1.5),
                     ),
                   ],
                 ),

@@ -1018,9 +1018,8 @@ class VisualFeatureLibrary extends StatelessWidget {
               final items = const [
                 _LibraryCard(
                   icon: Icons.shield_outlined,
-                  title: 'Secure vault',
-                  body:
-                      'A guarded home for referrals, results, notes, and IDs.',
+                  title: 'Document storage',
+                  body: 'Keep referrals, results and notes in one place.',
                 ),
                 _LibraryCard(
                   icon: Icons.auto_awesome,
@@ -1103,13 +1102,13 @@ class TrustBadgeWall extends StatelessWidget {
           columns: cols,
           gap: 10,
           children: const [
+            _TrustBadge(icon: Icons.description_outlined, label: 'Documents'),
             _TrustBadge(
-                icon: Icons.privacy_tip_outlined, label: 'Privacy first'),
-            _TrustBadge(icon: Icons.lock_outline, label: 'Encrypted'),
-            _TrustBadge(icon: Icons.person_outline, label: 'Your data'),
-            _TrustBadge(icon: Icons.auto_awesome, label: 'AI assisted'),
-            _TrustBadge(icon: Icons.family_restroom, label: 'Family ready'),
-            _TrustBadge(icon: Icons.share_outlined, label: 'Secure sharing'),
+                icon: Icons.folder_open_outlined, label: 'Organisation'),
+            _TrustBadge(icon: Icons.person_outline, label: 'Personal records'),
+            _TrustBadge(icon: Icons.timeline, label: 'Record timelines'),
+            _TrustBadge(icon: Icons.family_restroom, label: 'Family records'),
+            _TrustBadge(icon: Icons.note_alt_outlined, label: 'Notes'),
           ],
         );
       },
