@@ -98,23 +98,21 @@ class _BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      label: 'CuraVault home',
-      excludeSemantics: true,
-      button: true,
-      onTap: onTap,
-      child: TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          foregroundColor: scheme.onSurface,
-          padding: const EdgeInsets.all(4),
-        ).copyWith(
-          side: WidgetStateProperty.resolveWith((states) => BorderSide(
-              color: states.contains(WidgetState.focused)
-                  ? scheme.primary
-                  : Colors.transparent,
-              width: 2)),
-        ),
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: scheme.onSurface,
+        padding: const EdgeInsets.all(4),
+      ).copyWith(
+        side: WidgetStateProperty.resolveWith((states) => BorderSide(
+            color: states.contains(WidgetState.focused)
+                ? scheme.primary
+                : Colors.transparent,
+            width: 2)),
+      ),
+      child: Semantics(
+        label: 'CuraVault home',
+        excludeSemantics: true,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
