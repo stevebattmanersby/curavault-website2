@@ -54,6 +54,12 @@ void main() {
         body: SingleChildScrollView(child: PricingPage()),
       )));
       expect(find.text('To be confirmed'), findsNWidgets(3));
+      for (final name in ['Starter', 'Plus', 'Family']) {
+        expect(find.text(name), findsOneWidget);
+      }
+      expect(find.text('Care'), findsNothing);
+      expect(find.text('Plan features to be confirmed'), findsNWidgets(3));
+      expect(find.text('Recommended'), findsNothing);
       expect(find.textContaining('15%'), findsNothing);
       expect(find.textContaining(r'$6'), findsNothing);
       expect(find.textContaining(r'$12'), findsNothing);
