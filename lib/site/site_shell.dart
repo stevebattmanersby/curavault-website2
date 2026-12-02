@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -99,7 +101,18 @@ class _SiteShellState extends State<SiteShell> {
                 child: Focus(
                   focusNode: _pageFocus,
                   skipTraversal: true,
-                  child: widget.child,
+                  includeSemantics: false,
+                  child: Builder(
+                    builder: (context) => Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      role: SemanticsRole.main,
+                      label: 'Page content',
+                      focusable: true,
+                      focused: Focus.of(context).hasPrimaryFocus,
+                      child: widget.child,
+                    ),
+                  ),
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
