@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppSpacing {
   // Spacing values
@@ -42,25 +41,25 @@ class AppRadius {
 
 /// Brand + UI colors for the CuraVault marketing site.
 ///
-/// Design goals: premium health-tech, calm, privacy-first.
+/// Warm highlights and quiet greens for the marketing site.
 class CuraVaultColors {
   // Brand accents
   // Matches the app screenshots: muted teal + deep slate.
-  static const teal = Color(0xFF0F6E68);
-  static const tealDeep = Color(0xFF0B5A55);
+  static const teal = Color(0xFF245B4C);
+  static const tealDeep = Color(0xFF193E34);
   static const tealMint = Color(0xFF7FE4DB);
   static const aiCyan = Color(0xFF54E6D6);
   static const aiCyanDeep = Color(0xFF1BBEAE);
   static const aiViolet = Color(0xFF8B7CFF);
   static const aiVioletDeep = Color(0xFF5B4BFF);
-  static const slate = Color(0xFF162427);
-  static const slateSoft = Color(0xFF2B3C40);
+  static const slate = Color(0xFF22362F);
+  static const slateSoft = Color(0xFF40524A);
 
   // Neutrals
-  static const surface = Color(0xFFFBFDFC);
-  static const background = Color(0xFFF3F7F6);
-  static const surfaceTint = Color(0xFFE6F0EE);
-  static const outline = Color(0xFF8EA0A5);
+  static const surface = Color(0xFFFFFCF5);
+  static const background = Color(0xFFFAF6EE);
+  static const surfaceTint = Color(0xFFE1E9DD);
+  static const outline = Color(0xFF6D8075);
 
   // Dark mode neutrals
   // Tuned for a premium “AI” look: deep slate/navy base with crisp neon accents.
@@ -111,7 +110,6 @@ extension TextStyleExtensions on TextStyle {
 // COLORS
 // =============================================================================
 
-
 /// Font size constants
 class FontSizes {
   static const double displayLarge = 57.0;
@@ -137,228 +135,237 @@ class FontSizes {
 
 /// Light theme with modern, neutral aesthetic
 ThemeData get lightTheme => ThemeData(
-  useMaterial3: true,
-  colorScheme: ColorScheme.light(
-    primary: CuraVaultColors.teal,
-    onPrimary: Colors.white,
-    primaryContainer: const Color(0xFFD3F3EF),
-    onPrimaryContainer: CuraVaultColors.slate,
-    secondary: CuraVaultColors.slateSoft,
-    onSecondary: Colors.white,
-    tertiary: CuraVaultColors.tealDeep,
-    onTertiary: Colors.white,
-    error: const Color(0xFFBA1A1A),
-    onError: Colors.white,
-    errorContainer: const Color(0xFFFFDAD6),
-    onErrorContainer: const Color(0xFF410002),
-    surface: CuraVaultColors.surface,
-    onSurface: CuraVaultColors.slate,
-    surfaceContainerHighest: CuraVaultColors.surfaceTint,
-    onSurfaceVariant: CuraVaultColors.slateSoft,
-    outline: CuraVaultColors.outline,
-    shadow: Colors.black,
-    inversePrimary: const Color(0xFF7AD9D2),
-  ),
-  brightness: Brightness.light,
-  scaffoldBackgroundColor: CuraVaultColors.background,
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.transparent,
-    foregroundColor: CuraVaultColors.slate,
-    elevation: 0,
-    scrolledUnderElevation: 0,
-  ),
-  cardTheme: CardThemeData(
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.xl),
-      side: BorderSide(
-        color: CuraVaultColors.outline.withValues(alpha: 0.18),
-        width: 1,
+      useMaterial3: true,
+      fontFamily: 'Roboto',
+      colorScheme: ColorScheme.light(
+        primary: CuraVaultColors.teal,
+        onPrimary: Colors.white,
+        primaryContainer: const Color(0xFFDDE9DA),
+        onPrimaryContainer: CuraVaultColors.slate,
+        secondary: CuraVaultColors.slateSoft,
+        onSecondary: Colors.white,
+        tertiary: CuraVaultColors.tealDeep,
+        onTertiary: Colors.white,
+        error: const Color(0xFFBA1A1A),
+        onError: Colors.white,
+        errorContainer: const Color(0xFFFFDAD6),
+        onErrorContainer: const Color(0xFF410002),
+        surface: CuraVaultColors.surface,
+        onSurface: CuraVaultColors.slate,
+        surfaceContainerHighest: CuraVaultColors.surfaceTint,
+        onSurfaceVariant: CuraVaultColors.slateSoft,
+        outline: CuraVaultColors.outline,
+        shadow: Colors.black,
+        inversePrimary: const Color(0xFF7AD9D2),
       ),
-    ),
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: Colors.white,
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: BorderSide(color: CuraVaultColors.outline.withValues(alpha: 0.25)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: BorderSide(color: CuraVaultColors.outline.withValues(alpha: 0.25)),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: const BorderSide(color: CuraVaultColors.teal, width: 1.4),
-    ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: CuraVaultColors.teal,
-      foregroundColor: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      foregroundColor: CuraVaultColors.slate,
-      side: BorderSide(color: CuraVaultColors.outline.withValues(alpha: 0.35)),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-    ),
-  ),
-  textTheme: _buildTextTheme(Brightness.light),
-);
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: CuraVaultColors.background,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: CuraVaultColors.slate,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          side: BorderSide(
+            color: CuraVaultColors.outline.withValues(alpha: 0.18),
+            width: 1,
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(
+              color: CuraVaultColors.outline.withValues(alpha: 0.25)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(
+              color: CuraVaultColors.outline.withValues(alpha: 0.25)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: const BorderSide(color: CuraVaultColors.teal, width: 1.4),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: CuraVaultColors.teal,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: CuraVaultColors.slate,
+          side: BorderSide(
+              color: CuraVaultColors.outline.withValues(alpha: 0.35)),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        ),
+      ),
+      textTheme: _siteTextTheme,
+    );
 
 /// Dark theme with good contrast and readability
 ThemeData get darkTheme => ThemeData(
-  useMaterial3: true,
-  colorScheme: ColorScheme.dark(
-    primary: CuraVaultColors.aiCyan,
-    onPrimary: const Color(0xFF031A18),
-    primaryContainer: const Color(0xFF0D2D2B),
-    onPrimaryContainer: const Color(0xFFCFF8F4),
-    secondary: CuraVaultColors.darkTextSoft,
-    onSecondary: const Color(0xFF071016),
-    tertiary: CuraVaultColors.aiViolet,
-    onTertiary: Colors.white,
-    error: const Color(0xFFFFB4AB),
-    onError: const Color(0xFF690005),
-    errorContainer: const Color(0xFF93000A),
-    onErrorContainer: const Color(0xFFFFDAD6),
-    surface: CuraVaultColors.darkSurface,
-    onSurface: const Color(0xFFE6F1F2),
-    surfaceContainerHighest: CuraVaultColors.darkSurfaceElevated,
-    onSurfaceVariant: CuraVaultColors.darkTextSoft,
-    outline: CuraVaultColors.darkOutline,
-    shadow: Colors.black,
-    inversePrimary: CuraVaultColors.teal,
-  ),
-  brightness: Brightness.dark,
-  scaffoldBackgroundColor: CuraVaultColors.darkBackground,
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.transparent,
-    foregroundColor: Color(0xFFE7EEF7),
-    elevation: 0,
-    scrolledUnderElevation: 0,
-  ),
-  cardTheme: CardThemeData(
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.xl),
-      side: BorderSide(
-        color: CuraVaultColors.darkOutline.withValues(alpha: 0.55),
-        width: 1,
+      useMaterial3: true,
+      colorScheme: ColorScheme.dark(
+        primary: CuraVaultColors.aiCyan,
+        onPrimary: const Color(0xFF031A18),
+        primaryContainer: const Color(0xFF0D2D2B),
+        onPrimaryContainer: const Color(0xFFCFF8F4),
+        secondary: CuraVaultColors.darkTextSoft,
+        onSecondary: const Color(0xFF071016),
+        tertiary: CuraVaultColors.aiViolet,
+        onTertiary: Colors.white,
+        error: const Color(0xFFFFB4AB),
+        onError: const Color(0xFF690005),
+        errorContainer: const Color(0xFF93000A),
+        onErrorContainer: const Color(0xFFFFDAD6),
+        surface: CuraVaultColors.darkSurface,
+        onSurface: const Color(0xFFE6F1F2),
+        surfaceContainerHighest: CuraVaultColors.darkSurfaceElevated,
+        onSurfaceVariant: CuraVaultColors.darkTextSoft,
+        outline: CuraVaultColors.darkOutline,
+        shadow: Colors.black,
+        inversePrimary: CuraVaultColors.teal,
       ),
-    ),
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: CuraVaultColors.darkSurfaceElevated,
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: BorderSide(color: CuraVaultColors.darkOutline.withValues(alpha: 0.55)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: BorderSide(color: CuraVaultColors.darkOutline.withValues(alpha: 0.55)),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      borderSide: const BorderSide(color: CuraVaultColors.aiCyan, width: 1.4),
-    ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: CuraVaultColors.aiCyan,
-      foregroundColor: const Color(0xFF031A18),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      foregroundColor: const Color(0xFFE7EEF7),
-      side: BorderSide(color: CuraVaultColors.darkOutlineStrong.withValues(alpha: 0.55)),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-    ),
-  ),
-  textTheme: _buildTextTheme(Brightness.dark),
-);
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: CuraVaultColors.darkBackground,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: Color(0xFFE7EEF7),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          side: BorderSide(
+            color: CuraVaultColors.darkOutline.withValues(alpha: 0.55),
+            width: 1,
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: CuraVaultColors.darkSurfaceElevated,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(
+              color: CuraVaultColors.darkOutline.withValues(alpha: 0.55)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(
+              color: CuraVaultColors.darkOutline.withValues(alpha: 0.55)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide:
+              const BorderSide(color: CuraVaultColors.aiCyan, width: 1.4),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: CuraVaultColors.aiCyan,
+          foregroundColor: const Color(0xFF031A18),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: const Color(0xFFE7EEF7),
+          side: BorderSide(
+              color: CuraVaultColors.darkOutlineStrong.withValues(alpha: 0.55)),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        ),
+      ),
+      textTheme: _siteTextTheme,
+    );
 
-/// Build text theme using Inter font family
-TextTheme _buildTextTheme(Brightness brightness) {
-  return TextTheme(
-    displayLarge: GoogleFonts.inter(
-      fontSize: FontSizes.displayLarge,
-      fontWeight: FontWeight.w400,
-      letterSpacing: -0.25,
-    ),
-    displayMedium: GoogleFonts.inter(
-      fontSize: FontSizes.displayMedium,
-      fontWeight: FontWeight.w400,
-    ),
-    displaySmall: GoogleFonts.inter(
-      fontSize: FontSizes.displaySmall,
-      fontWeight: FontWeight.w400,
-    ),
-    headlineLarge: GoogleFonts.inter(
-      fontSize: FontSizes.headlineLarge,
-      fontWeight: FontWeight.w600,
-      letterSpacing: -0.5,
-    ),
-    headlineMedium: GoogleFonts.inter(
-      fontSize: FontSizes.headlineMedium,
-      fontWeight: FontWeight.w600,
-    ),
-    headlineSmall: GoogleFonts.inter(
-      fontSize: FontSizes.headlineSmall,
-      fontWeight: FontWeight.w600,
-    ),
-    titleLarge: GoogleFonts.inter(
-      fontSize: FontSizes.titleLarge,
-      fontWeight: FontWeight.w600,
-    ),
-    titleMedium: GoogleFonts.inter(
-      fontSize: FontSizes.titleMedium,
-      fontWeight: FontWeight.w500,
-    ),
-    titleSmall: GoogleFonts.inter(
-      fontSize: FontSizes.titleSmall,
-      fontWeight: FontWeight.w500,
-    ),
-    labelLarge: GoogleFonts.inter(
-      fontSize: FontSizes.labelLarge,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.1,
-    ),
-    labelMedium: GoogleFonts.inter(
-      fontSize: FontSizes.labelMedium,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.5,
-    ),
-    labelSmall: GoogleFonts.inter(
-      fontSize: FontSizes.labelSmall,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.5,
-    ),
-    bodyLarge: GoogleFonts.inter(
-      fontSize: FontSizes.bodyLarge,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.15,
-    ),
-    bodyMedium: GoogleFonts.inter(
-      fontSize: FontSizes.bodyMedium,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.25,
-    ),
-    bodySmall: GoogleFonts.inter(
-      fontSize: FontSizes.bodySmall,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.4,
-    ),
-  );
-}
+const _siteTextTheme = TextTheme(
+  displayLarge: TextStyle(
+    fontSize: FontSizes.displayLarge,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.25,
+  ),
+  displayMedium: TextStyle(
+    fontSize: FontSizes.displayMedium,
+    fontWeight: FontWeight.w400,
+  ),
+  displaySmall: TextStyle(
+    fontSize: FontSizes.displaySmall,
+    fontWeight: FontWeight.w400,
+  ),
+  headlineLarge: TextStyle(
+    fontSize: FontSizes.headlineLarge,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.5,
+  ),
+  headlineMedium: TextStyle(
+    fontSize: FontSizes.headlineMedium,
+    fontWeight: FontWeight.w600,
+  ),
+  headlineSmall: TextStyle(
+    fontSize: FontSizes.headlineSmall,
+    fontWeight: FontWeight.w600,
+  ),
+  titleLarge: TextStyle(
+    fontSize: FontSizes.titleLarge,
+    fontWeight: FontWeight.w600,
+  ),
+  titleMedium: TextStyle(
+    fontSize: FontSizes.titleMedium,
+    fontWeight: FontWeight.w500,
+  ),
+  titleSmall: TextStyle(
+    fontSize: FontSizes.titleSmall,
+    fontWeight: FontWeight.w500,
+  ),
+  labelLarge: TextStyle(
+    fontSize: FontSizes.labelLarge,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.1,
+  ),
+  labelMedium: TextStyle(
+    fontSize: FontSizes.labelMedium,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.5,
+  ),
+  labelSmall: TextStyle(
+    fontSize: FontSizes.labelSmall,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.5,
+  ),
+  bodyLarge: TextStyle(
+    fontSize: FontSizes.bodyLarge,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0.15,
+  ),
+  bodyMedium: TextStyle(
+    fontSize: FontSizes.bodyMedium,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0.25,
+  ),
+  bodySmall: TextStyle(
+    fontSize: FontSizes.bodySmall,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0.4,
+  ),
+);

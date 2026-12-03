@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:curavault_website/nav.dart';
 import 'package:curavault_website/pages/password_reset_landing_page.dart';
@@ -46,6 +47,8 @@ void main() {
 
     expect(find.text('Continue in CuraVault'), findsOneWidget);
     expect(find.textContaining(recoveryCode), findsNothing);
+    final landing = tester.element(find.byType(PasswordResetLandingPage));
+    expect(GoRouterState.of(landing).uri, Uri.parse(AppRoutes.resetPassword));
   });
 
   testWidgets('recovery parameters are not logged', (tester) async {
@@ -163,10 +166,11 @@ void main() {
 
   testWidgets('existing billing and home routes remain intact', (tester) async {
     await pumpSiteAt(tester, AppRoutes.billingSuccess);
-    expect(find.text('Subscription activated'), findsOneWidget);
+    expect(find.text('Checkout return'), findsOneWidget);
+    expect(find.textContaining('cannot verify payment'), findsOneWidget);
 
     await pumpSiteAt(tester, AppRoutes.billingCancel);
-    expect(find.text('No changes were made'), findsOneWidget);
+    expect(find.text('Checkout interrupted'), findsOneWidget);
 
     await pumpSiteAt(tester, AppRoutes.home);
     expect(find.text('CuraVault'), findsWidgets);
@@ -188,18 +192,19 @@ void main() {
     expect(source, isNot(contains('analytics')));
   });
 
-  test('Netlify config preserves recovery headers and SPA routing', () {
+  test('Netlify build generates a guarded recovery route', () {
     final netlifyConfig = File('netlify.toml').readAsStringSync();
     final buildScript = File('tool/netlify_build.sh').readAsStringSync();
+    final metadataScript =
+        File('tool/build_web_metadata.mjs').readAsStringSync();
 
     expect(netlifyConfig, contains('command = "bash tool/netlify_build.sh"'));
     expect(netlifyConfig, contains('publish = "build/web"'));
-    expect(netlifyConfig, contains('for = "/reset-password"'));
-    expect(netlifyConfig, contains('Cache-Control = "no-store"'));
-    expect(netlifyConfig, contains('Referrer-Policy = "no-referrer"'));
-    expect(netlifyConfig, contains('from = "/*"'));
-    expect(netlifyConfig, contains('to = "/index.html"'));
-    expect(netlifyConfig, contains('status = 200'));
+    expect(metadataScript, contains('/reset-password'));
+    expect(metadataScript, contains('Cache-Control: no-store'));
+    expect(metadataScript, contains('Referrer-Policy: no-referrer'));
+    expect(netlifyConfig, isNot(contains('from = "/*"')));
+    expect(buildScript, contains('build_web_metadata.mjs'));
     expect(buildScript, contains('FLUTTER_VERSION="3.44.2"'));
     expect(
       buildScript,
@@ -210,7 +215,7 @@ void main() {
     expect(buildScript, contains('flutter build web --release'));
     expect(
       File('lib/main.dart').readAsStringSync(),
-      contains('usePathUrlStrategy();'),
+      contains('PathUrlStrategy(BrowserPlatformLocation(), true)'),
     );
   });
 }

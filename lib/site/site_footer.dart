@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:curavault_website/nav.dart';
-import 'package:curavault_website/theme.dart';
+import 'package:curavault_website/site/site_link.dart';
 
 class SiteFooter extends StatelessWidget {
   const SiteFooter({super.key});
@@ -35,6 +35,8 @@ class SiteFooter extends StatelessWidget {
                     title: 'Product',
                     links: [
                       _FooterLink('Features', AppRoutes.features),
+                      _FooterLink('For families', AppRoutes.family),
+                      _FooterLink('About', AppRoutes.about),
                       _FooterLink('How it works', AppRoutes.howItWorks),
                       _FooterLink('Pricing', AppRoutes.pricing),
                       _FooterLink('Security & Privacy', AppRoutes.security),
@@ -61,30 +63,9 @@ class SiteFooter extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 22),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  border: Border.all(
-                      color: scheme.outline
-                          .withValues(alpha: isDark ? 0.55 : 0.20)),
-                  color: scheme.surface.withValues(alpha: isDark ? 0.40 : 0.65),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Important note',
-                        style: Theme.of(context).textTheme.titleSmall),
-                    const SizedBox(height: 6),
-                    Text(
-                      'CuraVault is designed as a personal document and record organizer. Content on this website is for general information only and is subject to legal and technical review. Do not rely on it as medical advice.',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: scheme.onSurface.withValues(alpha: 0.72),
-                          height: 1.5),
-                    ),
-                  ],
-                ),
-              ),
+              Text(
+                  'CuraVault helps you organise personal health records. For medical advice, speak to a healthcare professional.',
+                  style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 18),
               Wrap(
                 spacing: 16,
@@ -93,11 +74,6 @@ class SiteFooter extends StatelessWidget {
                 children: [
                   Text(
                     '© ${DateTime.now().year} CuraVault. All rights reserved.',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.65)),
-                  ),
-                  Text(
-                    'Privacy-first • Security-minded',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: scheme.onSurface.withValues(alpha: 0.65)),
                   ),
@@ -124,50 +100,20 @@ class _FooterColumn extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: scheme.onSurface, fontWeight: FontWeight.w700)),
+          Semantics(
+              header: true,
+              child: Text(title,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface, fontWeight: FontWeight.w700))),
           const SizedBox(height: 10),
           for (final link in links)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _FooterLinkRow(link: link),
+            SiteLink(
+              label: link.label,
+              compact: true,
+              isActive: GoRouterState.of(context).uri.path == link.route,
+              route: link.route,
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _FooterLinkRow extends StatefulWidget {
-  const _FooterLinkRow({required this.link});
-  final _FooterLink link;
-
-  @override
-  State<_FooterLinkRow> createState() => _FooterLinkRowState();
-}
-
-class _FooterLinkRowState extends State<_FooterLinkRow> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: () => context.go(widget.link.route),
-        child: AnimatedDefaultTextStyle(
-          duration: const Duration(milliseconds: 120),
-          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: _hover
-                    ? scheme.primary
-                    : scheme.onSurface.withValues(alpha: 0.70),
-                fontWeight: FontWeight.w600,
-              ),
-          child: Text(widget.link.label),
-        ),
       ),
     );
   }

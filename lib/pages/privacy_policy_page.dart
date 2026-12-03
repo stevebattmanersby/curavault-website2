@@ -18,7 +18,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             paragraphs: [
               'CuraVault is a personal health record and medical document management platform intended for individuals, families, and carers.',
               'This website is currently a static marketing site. We do not collect newsletter sign-ups, process payments, or provide user accounts here.',
-              'If you contact us using the placeholder form, treat it as non-functional and avoid including highly sensitive information.',
+              'This website cannot receive contact requests. Avoid sharing sensitive information through public channels.',
               'Future versions of CuraVault may collect personal data required to provide the service. Data practices will be documented clearly here.',
               'For privacy rights requests, please use the “Data Requests / Privacy Rights” page.',
             ],

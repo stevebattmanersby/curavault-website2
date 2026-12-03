@@ -10,7 +10,8 @@ class _WebPasswordRecoveryBrowser implements PasswordRecoveryBrowser {
 
   @override
   void clearRecoveryLocation() {
-    web.window.history.replaceState(null, '', '/reset-password');
+    final history = web.window.history;
+    history.replaceState(history.state, '', '/reset-password');
   }
 
   @override

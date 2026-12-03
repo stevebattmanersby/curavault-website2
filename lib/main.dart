@@ -10,7 +10,8 @@ import 'nav.dart';
 /// - go_router navigation
 /// - Material 3 theming with light/dark modes
 void main() {
-  usePathUrlStrategy();
+  // Recovery links can carry a credential in the fragment.
+  setUrlStrategy(PathUrlStrategy(BrowserPlatformLocation(), true));
   runApp(const MyApp());
 }
 
@@ -39,8 +40,7 @@ class MyApp extends StatelessWidget {
       // Theme configuration
       theme: lightTheme,
       darkTheme: darkTheme,
-      // Marketing site defaults to the dark “AI” scheme.
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
 
       // Router configuration
       routerConfig: AppRouter.router,
