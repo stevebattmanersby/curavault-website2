@@ -18,17 +18,18 @@ class SiteHeader extends StatelessWidget {
 
   static const _primaryNav = <_NavItem>[
     _NavItem('Features', AppRoutes.features),
+    _NavItem('For families', AppRoutes.family),
     _NavItem('How it works', AppRoutes.howItWorks),
-    _NavItem('Security', AppRoutes.security),
+    _NavItem('Privacy', AppRoutes.security),
     _NavItem('Pricing', AppRoutes.pricing),
-    _NavItem('FAQ', AppRoutes.faq),
+    _NavItem('About', AppRoutes.about),
   ];
 
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
-    final isCompact = width < 1100 * textScale;
+    final isCompact = width < 1024 * textScale;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
@@ -46,41 +47,46 @@ class SiteHeader extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1440),
+              constraints: const BoxConstraints(maxWidth: 1224),
               child: Row(
                 children: [
                   Expanded(
                       child: Align(
                           alignment: Alignment.centerLeft,
                           child: _BrandMark(onTap: onLogoTap))),
-                  if (!isCompact) ...[
-                    for (final item in _primaryNav)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 10),
-                        child: SiteLink(
-                          label: item.label,
-                          isActive: activePath == item.route,
-                          onTap: () => onNavTap(item.route),
-                        ),
+                  if (!isCompact)
+                    Expanded(
+                      flex: 5,
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 10,
+                        runSpacing: 4,
+                        children: [
+                          for (final item in _primaryNav)
+                            SiteLink(
+                              label: item.label,
+                              isActive: activePath == item.route,
+                              onTap: () => onNavTap(item.route),
+                            ),
+                          OutlinedButton(
+                            key: const ValueKey('site-header-contact'),
+                            onPressed: () => onNavTap(AppRoutes.contact),
+                            child: const Text('Contact'),
+                          ),
+                          FilledButton.icon(
+                            key: const ValueKey('site-header-login'),
+                            onPressed: () => onNavTap(AppRoutes.login),
+                            icon: Icon(Icons.login_rounded,
+                                color: scheme.onPrimary),
+                            label: const Text('Web access'),
+                          ),
+                        ],
                       ),
-                    const SizedBox(width: 12),
-                    OutlinedButton.icon(
-                      key: const ValueKey('site-header-contact'),
-                      onPressed: () => onNavTap(AppRoutes.contact),
-                      icon: const Icon(Icons.mail_outline),
-                      label: const Text('Contact'),
-                    ),
-                    const SizedBox(width: 10),
-                    FilledButton.icon(
-                      key: const ValueKey('site-header-login'),
-                      onPressed: () => onNavTap(AppRoutes.login),
-                      icon: Icon(Icons.login_rounded, color: scheme.onPrimary),
-                      label: const Text('Web access'),
-                    ),
-                  ] else ...[
+                    )
+                  else
                     _MobileMenuButton(
                         activePath: activePath, onNavTap: onNavTap),
-                  ],
                 ],
               ),
             ),
@@ -123,13 +129,6 @@ class _BrandMark extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border:
                     Border.all(color: scheme.primary.withValues(alpha: 0.28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: scheme.primary.withValues(alpha: 0.22),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(11),
@@ -149,11 +148,6 @@ class _BrandMark extends StatelessWidget {
                       softWrap: true,
                       style: context.textStyles.titleMedium?.copyWith(
                           letterSpacing: -0.1, fontWeight: FontWeight.w700)),
-                  Text(
-                    'Personal health records',
-                    style: context.textStyles.labelSmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.65)),
-                  ),
                 ],
               ),
             ),
@@ -177,6 +171,9 @@ class _MobileMenuButton extends StatelessWidget {
         final route = await showModalBottomSheet<String>(
           context: context,
           showDragHandle: true,
+          sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+              ? AnimationStyle.noAnimation
+              : null,
           requestFocus: true,
           useSafeArea: true,
           isScrollControlled: true,

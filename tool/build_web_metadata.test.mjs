@@ -43,6 +43,12 @@ test('production indexes marketing pages and protects private and draft routes',
   const read = await build(t, production);
   assert.match(await read('pricing', 'index.html'),
     /rel="canonical" href="https:\/\/www\.curavault\.io\/pricing"/);
+  assert.match(await read('about', 'index.html'), /property="og:image"[^>]+hero-1200\.webp/);
+  const family = await read('for-families', 'index.html');
+  assert.match(family, /property="og:locale" content="en_IE"/);
+  assert.match(family, /property="og:image:width" content="1200"/);
+  assert.match(family, /property="og:image:height" content="800"/);
+  assert.doesNotMatch(await read('login', 'index.html'), /property="og:/);
   const sitemap = await read('sitemap.xml');
   assert.match(sitemap, /www\.curavault\.io\/pricing/);
   assert.doesNotMatch(sitemap, /privacy|support|contact|delete-account|terms|data-request|reset-password|login|billing/);
@@ -63,7 +69,7 @@ test('previews and unexpected production domains have no indexable pages', async
     const read = await build(t, environment);
     const home = await read('index.html');
     assert.match(home, /content="noindex, nofollow"/);
-    assert.doesNotMatch(home, /rel="canonical"/);
+    assert.doesNotMatch(home, /rel="canonical"|property="og:/);
     assert.match(await read('_headers'), /^\/\*\n  X-Robots-Tag: noindex, nofollow/);
     assert.doesNotMatch(await read('sitemap.xml'), /<loc>/);
     assert.doesNotMatch(await read('robots.txt'), /Sitemap/);

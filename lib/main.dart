@@ -39,8 +39,7 @@ class MyApp extends StatelessWidget {
       // Theme configuration
       theme: lightTheme,
       darkTheme: darkTheme,
-      // Marketing site defaults to the dark “AI” scheme.
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
 
       // Router configuration
       routerConfig: AppRouter.router,

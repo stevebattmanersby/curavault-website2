@@ -39,9 +39,14 @@ void main() {
       for (final name in ['Starter', 'Plus', 'Family']) {
         expect(find.text(name), findsOneWidget);
       }
-      for (final text in ['Care', 'Recommended', 'Monthly', 'Buy now']) {
+      for (final text in ['Care', 'Recommended', 'Buy now']) {
         expect(find.text(text), findsNothing);
       }
+      expect(find.text('Monthly'), findsOneWidget);
+      expect(find.text('Annual'), findsOneWidget);
+      await tester.tap(find.text('Annual'));
+      await tester.pumpAndSettle();
+      expect(find.text('Annual price'), findsNWidgets(3));
       expect(find.textContaining('€'), findsNothing);
       expect(tester.takeException(), isNull);
     });
