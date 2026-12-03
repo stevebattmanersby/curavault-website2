@@ -28,29 +28,28 @@ void main() {
 
   for (final width in [390.0, 768.0, 1400.0]) {
     testWidgets(
-        'pricing shows no example prices or purchase controls at $width',
+        'pricing shows a single holding statement without purchase controls at $width',
         (tester) async {
       tester.view.physicalSize = Size(width, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpRoute(tester, AppRoutes.pricing);
-      expect(find.text('To be confirmed'), findsOneWidget);
+      expect(find.text('Pricing details are pending confirmation.'),
+          findsOneWidget);
       for (final text in [
         'Starter',
         'Plus',
         'Family',
         'Care',
         'Recommended',
-        'Buy now'
+        'Buy now',
+        'Monthly',
+        'Annual'
       ]) {
         expect(find.text(text), findsNothing);
       }
-      expect(find.text('Monthly'), findsOneWidget);
-      expect(find.text('Annual'), findsOneWidget);
-      await tester.tap(find.text('Annual'));
-      await tester.pumpAndSettle();
-      expect(find.text('Annual pricing'), findsOneWidget);
+      expect(find.byType(ChoiceChip), findsNothing);
       expect(find.textContaining('€'), findsNothing);
       expect(tester.takeException(), isNull);
     });

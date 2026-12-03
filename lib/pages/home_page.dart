@@ -80,8 +80,7 @@ class HomePage extends StatelessWidget {
               child: EditorialSplit(
                 copy: EditorialCopy(
                     title: 'Plan information',
-                    body:
-                        'Public plan details and pricing are being finalised.',
+                    body: 'Pricing details are pending confirmation.',
                     action: EditorialAction('View pricing', AppRoutes.pricing)),
                 visual: EditorialCopy(
                   title: 'Already use CuraVault?',
