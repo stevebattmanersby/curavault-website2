@@ -26,7 +26,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/curavault_logo.png
-    - assets/marketing/curavault-app-showcase.png
+    - assets/marketing/
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto.ttf
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces.ttf
 
 flutter_launcher_icons:
   android: true

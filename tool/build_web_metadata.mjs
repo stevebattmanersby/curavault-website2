@@ -4,7 +4,9 @@ import { pathToFileURL } from 'node:url';
 
 const origin = 'https://www.curavault.io';
 const publicRoutes = {
-  '/': ['Personal health records | CuraVault', 'Explore CuraVault’s planned personal and family health record workspace.'],
+  '/': ['Personal health records | CuraVault', 'A simpler way to organise your health information, feel prepared and support the people you care about.'],
+  '/about': ['About | CuraVault', 'Meet CuraVault, a simpler way to gather the personal and family health records you use.'],
+  '/for-families': ['For families | CuraVault', 'Organise health documents by person and help the people you care for prepare for appointments.'],
   '/features': ['Features | CuraVault', 'Explore how CuraVault helps you organise documents and personal health records.'],
   '/how-it-works': ['How it works | CuraVault', 'Explore how CuraVault is designed to organise personal health records.'],
   '/pricing': ['Pricing | CuraVault', 'See the status of CuraVault Starter, Plus and Family plan information.'],
@@ -56,6 +58,20 @@ export async function buildWebMetadata(output, { context, siteUrl } = {}) {
       '<!-- CURAVAULT_METADATA_START -->',
       `<title>${escapeHtml(title)}</title>`,
       `<meta name="description" content="${escapeHtml(description)}">`,
+      ...(publicPage && indexable ? [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="CuraVault">',
+        '<meta property="og:locale" content="en_IE">',
+        `<meta property="og:title" content="${escapeHtml(title)}">`,
+        `<meta property="og:description" content="${escapeHtml(description)}">`,
+        `<meta property="og:url" content="${canonicalUrl(route)}">`,
+        `<meta property="og:image" content="${origin}/assets/assets/marketing/hero-1200.webp">`,
+        '<meta property="og:image:type" content="image/webp">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="800">',
+        '<meta property="og:image:alt" content="A mother and daughter laughing together at their kitchen table">',
+        '<meta name="twitter:card" content="summary_large_image">',
+      ] : []),
       publicPage && indexable
         ? `<link rel="canonical" href="${canonicalUrl(route)}">`
         : '<meta name="robots" content="noindex, nofollow">',

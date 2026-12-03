@@ -53,86 +53,65 @@ class _SiteShellState extends State<SiteShell> {
       });
     }
     _currentPath = path;
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    scheme.surfaceContainerHighest
-                        .withValues(alpha: isDark ? 0.34 : 0.60),
-                    scheme.surface.withValues(alpha: 0.00),
-                    scheme.surface.withValues(alpha: 0.00),
-                    scheme.tertiary.withValues(alpha: isDark ? 0.08 : 0.16),
-                  ],
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          SliverToBoxAdapter(
+            child: SiteHeader(
+              activePath: path,
+              onLogoTap: () {
+                if (GoRouterState.of(context).uri.path == AppRoutes.home) {
+                  _scrollToTop();
+                } else {
+                  context.go(AppRoutes.home);
+                }
+              },
+              onNavTap: (route) {
+                if (route == GoRouterState.of(context).uri.path) {
+                  _scrollToTop();
+                  return;
+                }
+                context.go(route);
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Focus(
+              focusNode: _pageFocus,
+              skipTraversal: true,
+              includeSemantics: false,
+              child: Builder(
+                builder: (context) => Semantics(
+                  container: true,
+                  explicitChildNodes: true,
+                  role: SemanticsRole.main,
+                  label: 'Page content',
+                  focusable: true,
+                  focused: Focus.of(context).hasPrimaryFocus,
+                  child: widget.child,
                 ),
               ),
             ),
           ),
-          CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              SliverToBoxAdapter(
-                child: SiteHeader(
-                  activePath: path,
-                  onLogoTap: () {
-                    if (GoRouterState.of(context).uri.path == AppRoutes.home) {
-                      _scrollToTop();
-                    } else {
-                      context.go(AppRoutes.home);
-                    }
-                  },
-                  onNavTap: (route) {
-                    if (route == GoRouterState.of(context).uri.path) {
-                      _scrollToTop();
-                      return;
-                    }
-                    context.go(route);
-                  },
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Focus(
-                  focusNode: _pageFocus,
-                  skipTraversal: true,
-                  includeSemantics: false,
-                  child: Builder(
-                    builder: (context) => Semantics(
-                      container: true,
-                      explicitChildNodes: true,
-                      role: SemanticsRole.main,
-                      label: 'Page content',
-                      focusable: true,
-                      focused: Focus.of(context).hasPrimaryFocus,
-                      child: widget.child,
-                    ),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
+          if (MediaQuery.sizeOf(context).width < 700)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: _scrollToTop,
+                    icon: const Icon(Icons.arrow_upward),
+                    label: const Text('Back to top'),
                   ),
                 ),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
-              const SliverToBoxAdapter(child: SiteFooter()),
-            ],
-          ),
+            ),
+          const SliverToBoxAdapter(child: SiteFooter()),
         ],
       ),
-      floatingActionButton: MediaQuery.sizeOf(context).width >= 700
-          ? null
-          : FloatingActionButton.small(
-              tooltip: 'Back to top',
-              onPressed: _scrollToTop,
-              backgroundColor: Theme.of(context)
-                  .colorScheme
-                  .surfaceContainerHighest
-                  .withValues(alpha: isDark ? 0.85 : 1.0),
-              foregroundColor: Theme.of(context).colorScheme.onSurface,
-              child: const Icon(Icons.arrow_upward),
-            ),
     );
   }
 }

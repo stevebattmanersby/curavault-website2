@@ -41,25 +41,25 @@ class AppRadius {
 
 /// Brand + UI colors for the CuraVault marketing site.
 ///
-/// Design goals: premium health-tech, calm, privacy-first.
+/// Warm highlights and quiet greens for the marketing site.
 class CuraVaultColors {
   // Brand accents
   // Matches the app screenshots: muted teal + deep slate.
-  static const teal = Color(0xFF0F6E68);
-  static const tealDeep = Color(0xFF0B5A55);
+  static const teal = Color(0xFF245B4C);
+  static const tealDeep = Color(0xFF193E34);
   static const tealMint = Color(0xFF7FE4DB);
   static const aiCyan = Color(0xFF54E6D6);
   static const aiCyanDeep = Color(0xFF1BBEAE);
   static const aiViolet = Color(0xFF8B7CFF);
   static const aiVioletDeep = Color(0xFF5B4BFF);
-  static const slate = Color(0xFF162427);
-  static const slateSoft = Color(0xFF2B3C40);
+  static const slate = Color(0xFF22362F);
+  static const slateSoft = Color(0xFF40524A);
 
   // Neutrals
-  static const surface = Color(0xFFFBFDFC);
-  static const background = Color(0xFFF3F7F6);
-  static const surfaceTint = Color(0xFFE6F0EE);
-  static const outline = Color(0xFF8EA0A5);
+  static const surface = Color(0xFFFFFCF5);
+  static const background = Color(0xFFFAF6EE);
+  static const surfaceTint = Color(0xFFE1E9DD);
+  static const outline = Color(0xFF6D8075);
 
   // Dark mode neutrals
   // Tuned for a premium “AI” look: deep slate/navy base with crisp neon accents.
@@ -136,10 +136,11 @@ class FontSizes {
 /// Light theme with modern, neutral aesthetic
 ThemeData get lightTheme => ThemeData(
       useMaterial3: true,
+      fontFamily: 'Roboto',
       colorScheme: ColorScheme.light(
         primary: CuraVaultColors.teal,
         onPrimary: Colors.white,
-        primaryContainer: const Color(0xFFD3F3EF),
+        primaryContainer: const Color(0xFFDDE9DA),
         onPrimaryContainer: CuraVaultColors.slate,
         secondary: CuraVaultColors.slateSoft,
         onSecondary: Colors.white,

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:curavault_website/pages/account_deletion_page.dart';
+import 'package:curavault_website/pages/about_page.dart';
 import 'package:curavault_website/pages/billing_return_page.dart';
 import 'package:curavault_website/pages/contact_page.dart';
 import 'package:curavault_website/pages/data_request_page.dart';
 import 'package:curavault_website/pages/faq_page.dart';
 import 'package:curavault_website/pages/features_page.dart';
+import 'package:curavault_website/pages/family_page.dart';
 import 'package:curavault_website/pages/home_page.dart';
 import 'package:curavault_website/pages/how_it_works_page.dart';
 import 'package:curavault_website/pages/login_page.dart';
@@ -36,6 +38,18 @@ class AppRouter {
                 name: 'home',
                 pageBuilder: (context, state) =>
                     const NoTransitionPage(child: HomePage()),
+              ),
+              GoRoute(
+                path: AppRoutes.about,
+                name: 'about',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: AboutPage()),
+              ),
+              GoRoute(
+                path: AppRoutes.family,
+                name: 'family',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: FamilyPage()),
               ),
               GoRoute(
                 path: AppRoutes.features,
@@ -178,6 +192,8 @@ class AppRouter {
 
 class AppRoutes {
   static const String home = '/';
+  static const String about = '/about';
+  static const String family = '/for-families';
   static const String features = '/features';
   static const String howItWorks = '/how-it-works';
   static const String pricing = '/pricing';
@@ -196,6 +212,8 @@ class AppRoutes {
 
   static String pageTitle(String path) {
     final title = switch (path) {
+      about => 'About',
+      family => 'For families',
       features => 'Features',
       howItWorks => 'How it works',
       pricing => 'Pricing',
