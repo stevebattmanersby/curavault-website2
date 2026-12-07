@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,14 +19,22 @@ class SiteShell extends StatefulWidget {
 
 class _SiteShellState extends State<SiteShell> {
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _pageFocus = FocusNode(debugLabel: 'Page content');
+  String? _currentPath;
 
   @override
   void dispose() {
+    _pageFocus.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
   void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(0);
+      return;
+    }
     _scrollController.animateTo(
       0,
       duration: const Duration(milliseconds: 450),
@@ -34,71 +44,74 @@ class _SiteShellState extends State<SiteShell> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final path = GoRouterState.of(context).uri.path;
+    if (_currentPath != null && _currentPath != path) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _currentPath != path) return;
+        if (_scrollController.hasClients) _scrollController.jumpTo(0);
+        _pageFocus.requestFocus();
+      });
+    }
+    _currentPath = path;
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    scheme.surfaceContainerHighest.withValues(alpha: isDark ? 0.34 : 0.60),
-                    scheme.surface.withValues(alpha: 0.00),
-                    scheme.surface.withValues(alpha: 0.00),
-                    scheme.tertiary.withValues(alpha: isDark ? 0.08 : 0.16),
-                  ],
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          SliverToBoxAdapter(
+            child: SiteHeader(
+              activePath: path,
+              onLogoTap: () {
+                if (GoRouterState.of(context).uri.path == AppRoutes.home) {
+                  _scrollToTop();
+                } else {
+                  context.go(AppRoutes.home);
+                }
+              },
+              onNavTap: (route) {
+                if (route == GoRouterState.of(context).uri.path) {
+                  _scrollToTop();
+                  return;
+                }
+                context.go(route);
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Focus(
+              focusNode: _pageFocus,
+              skipTraversal: true,
+              includeSemantics: false,
+              child: Builder(
+                builder: (context) => Semantics(
+                  container: true,
+                  explicitChildNodes: true,
+                  role: SemanticsRole.main,
+                  label: 'Page content',
+                  focusable: true,
+                  focused: Focus.of(context).hasPrimaryFocus,
+                  child: widget.child,
                 ),
               ),
             ),
           ),
-          CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              SliverToBoxAdapter(
-                child: SiteHeader(
-                  activePath: GoRouterState.of(context).uri.path,
-                  onLogoTap: () {
-                    if (GoRouterState.of(context).uri.path == AppRoutes.home) {
-                      _scrollToTop();
-                    } else {
-                      context.go(AppRoutes.home);
-                    }
-                  },
-                  onNavTap: (route) {
-                    if (route == GoRouterState.of(context).uri.path) {
-                      _scrollToTop();
-                      return;
-                    }
-                    context.go(route);
-                  },
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
+          if (MediaQuery.sizeOf(context).width < 700)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: _scrollToTop,
+                    icon: const Icon(Icons.arrow_upward),
+                    label: const Text('Back to top'),
+                  ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 240),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  child: KeyedSubtree(key: ValueKey(GoRouterState.of(context).uri.path), child: widget.child),
-                ),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
-              const SliverToBoxAdapter(child: SiteFooter()),
-            ],
-          ),
+            ),
+          const SliverToBoxAdapter(child: SiteFooter()),
         ],
       ),
-      floatingActionButton: MediaQuery.sizeOf(context).width >= 700
-          ? null
-          : FloatingActionButton.small(
-              onPressed: _scrollToTop,
-              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: isDark ? 0.85 : 1.0),
-              foregroundColor: Theme.of(context).colorScheme.onSurface,
-              child: const Icon(Icons.arrow_upward),
-            ),
     );
   }
 }

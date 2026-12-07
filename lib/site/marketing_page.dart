@@ -5,7 +5,8 @@ import 'package:curavault_website/theme.dart';
 
 /// Standard page wrapper that keeps content width comfortable.
 class MarketingPage extends StatelessWidget {
-  const MarketingPage({super.key, required this.title, required this.children, this.lead});
+  const MarketingPage(
+      {super.key, required this.title, required this.children, this.lead});
   final String title;
   final String? lead;
   final List<Widget> children;
@@ -22,12 +23,22 @@ class MarketingPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 12),
-              Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(letterSpacing: -0.4)),
+              Semantics(
+                  header: true,
+                  headingLevel: 1,
+                  child: Text(title,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium
+                          ?.copyWith(letterSpacing: -0.4))),
               if (lead != null) ...[
                 const SizedBox(height: 10),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 720),
-                  child: Text(lead!, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurface.withValues(alpha: 0.75), height: 1.55)),
+                  child: Text(lead!,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: scheme.onSurface.withValues(alpha: 0.75),
+                          height: 1.55)),
                 ),
               ],
               const SizedBox(height: 18),
@@ -93,14 +104,16 @@ class FrostedPanel extends StatelessWidget {
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     // Dark mode: a slightly more transparent, glassy fill for the “AI” look.
-    final fill = (tint ?? scheme.surfaceContainerHighest).withValues(alpha: isDark ? 0.62 : 0.92);
+    final fill = (tint ?? scheme.surfaceContainerHighest)
+        .withValues(alpha: isDark ? 0.62 : 0.92);
 
     Widget body = Container(
       padding: padding,
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: scheme.outline.withValues(alpha: isDark ? 0.62 : 0.18)),
+        border: Border.all(
+            color: scheme.outline.withValues(alpha: isDark ? 0.62 : 0.18)),
       ),
       child: child,
     );

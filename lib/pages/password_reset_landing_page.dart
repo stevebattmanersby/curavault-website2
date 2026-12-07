@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:curavault_website/nav.dart';
 import 'package:curavault_website/recovery/password_recovery_browser.dart';
 import 'package:curavault_website/recovery/password_recovery_handoff.dart';
 import 'package:curavault_website/site/marketing_page.dart';
+import 'package:curavault_website/site/route_link.dart';
 import 'package:curavault_website/theme.dart';
 
 class PasswordResetLandingPage extends StatefulWidget {
@@ -76,22 +78,28 @@ class _PasswordResetLandingPageState extends State<PasswordResetLandingPage> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                Text(
-                  isReady ? 'Continue in CuraVault' : 'Reset link unavailable',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                  textAlign: TextAlign.center,
+                Semantics(
+                  header: true,
+                  headingLevel: 1,
+                  child: Text(
+                    isReady
+                        ? 'Continue in CuraVault'
+                        : 'Reset link unavailable',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   isReady
-                      ? 'Open the CuraVault app to choose a new password. Your recovery details stay on this device.'
+                      ? 'Open the CuraVault app to choose a new password. Keep this recovery link private.'
                       : 'This password reset link is missing, invalid, expired, or has already been used. Return to the CuraVault app and request a new link.',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.76),
-                        height: 1.55,
-                      ),
+                    color: scheme.onSurface.withValues(alpha: 0.76),
+                    height: 1.55,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 if (isReady) ...[
@@ -107,12 +115,22 @@ class _PasswordResetLandingPageState extends State<PasswordResetLandingPage> {
                     Text(
                       'If CuraVault did not open, make sure the app is installed, then request a new password reset email from the app.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurface.withValues(alpha: 0.68),
-                            height: 1.45,
-                          ),
+                        color: scheme.onSurface.withValues(alpha: 0.68),
+                        height: 1.45,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ],
+                ] else ...[
+                  const SizedBox(height: AppSpacing.md),
+                  RouteLink(
+                    route: AppRoutes.contact,
+                    builder: (context, follow) => TextButton(
+                      isSemanticButton: null,
+                      onPressed: follow,
+                      child: const Text('Get password reset help'),
+                    ),
+                  ),
                 ],
               ],
             ),

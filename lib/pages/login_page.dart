@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:curavault_website/nav.dart';
 import 'package:curavault_website/site/marketing_page.dart';
+import 'package:curavault_website/site/route_link.dart';
 import 'package:curavault_website/theme.dart';
 
 class LoginPage extends StatelessWidget {
@@ -39,30 +41,43 @@ class LoginPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                Text(
-                  'CuraVault Web',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                  textAlign: TextAlign.center,
+                Semantics(
+                  header: true,
+                  headingLevel: 1,
+                  child: Text(
+                    'CuraVault Web',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   'CuraVault Web access is being prepared.',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.76),
-                        height: 1.55,
-                      ),
+                    color: scheme.onSurface.withValues(alpha: 0.76),
+                    height: 1.55,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Secure account access will be available here when the web application is ready.',
+                  'Sign-in and registration are unavailable on this site. If you already use CuraVault, open the app to sign in or request a password reset.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.68),
-                        height: 1.5,
-                      ),
+                    color: scheme.onSurface.withValues(alpha: 0.68),
+                    height: 1.5,
+                  ),
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                RouteLink(
+                  route: AppRoutes.contact,
+                  builder: (context, follow) => TextButton(
+                    isSemanticButton: null,
+                    onPressed: follow,
+                    child: const Text('Get account help'),
+                  ),
                 ),
               ],
             ),

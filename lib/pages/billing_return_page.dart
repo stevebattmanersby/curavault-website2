@@ -14,11 +14,11 @@ class BillingReturnPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final isSuccess = state == BillingReturnState.success;
-    final title = isSuccess ? 'Subscription activated' : 'No changes were made';
+    final title = isSuccess ? 'Checkout return' : 'Checkout interrupted';
     final message = isSuccess
-        ? 'Your CuraVault subscription has been activated. You can close this page and return to the CuraVault app.'
-        : 'Your checkout was cancelled and your CuraVault subscription was not changed. You can close this page and return to the CuraVault app.';
-    final icon = isSuccess ? Icons.check_circle_outline : Icons.cancel_outlined;
+        ? 'This page cannot verify payment or plan activation. Return to the app you used to start checkout and check your account there.'
+        : 'This page cannot verify your subscription status. Return to the app you used to start checkout and check your account before trying again.';
+    final icon = isSuccess ? Icons.info_outline : Icons.cancel_outlined;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 48, 16, 0),
