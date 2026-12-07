@@ -34,4 +34,5 @@ export FLUTTER_SUPPRESS_ANALYTICS=true
 
 flutter config --enable-web
 flutter pub get
-flutter build web --release
+flutter build web --release --wasm --no-web-resources-cdn --pwa-strategy=none
+node tool/build_web_metadata.mjs build/web

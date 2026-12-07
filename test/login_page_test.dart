@@ -61,6 +61,7 @@ void main() {
 
   testWidgets('/login resolves to the CuraVault Web placeholder',
       (tester) async {
+    final semantics = tester.ensureSemantics();
     await pumpSiteAt(
       tester,
       AppRoutes.login,
@@ -74,10 +75,20 @@ void main() {
     );
     expect(find.byType(TextField), findsNothing);
     expect(find.byType(TextFormField), findsNothing);
+    expect(tester.getSemantics(find.text('CuraVault Web')).getSemanticsData()
+        .headingLevel, 1);
+    semantics.dispose();
+    expect(find.textContaining('Sign-in and registration are unavailable'),
+        findsOneWidget);
+    final help = find.text('Get account help');
+    await tester.ensureVisible(help);
+    await tester.tap(help);
+    await tester.pumpAndSettle();
+    expect(find.text('support@curavault.app'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('desktop header uses secondary Contact and primary Log in CTAs',
+  testWidgets('desktop header uses secondary Contact and primary account access',
       (tester) async {
     final selectedRoutes = await pumpHeader(
       tester,
@@ -97,6 +108,7 @@ void main() {
       isA<FilledButton>(),
     );
 
+    expect(find.text('Account access'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('site-header-login')));
     await tester.pumpAndSettle();
 
@@ -104,7 +116,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('mobile menu exposes Log in without overflow', (tester) async {
+  testWidgets('mobile menu exposes account access without overflow', (tester) async {
     final selectedRoutes = await pumpHeader(
       tester,
       size: const Size(390, 844),
@@ -115,7 +127,7 @@ void main() {
 
     final loginItem = find.byKey(const ValueKey('mobile-nav-/login'));
     expect(loginItem, findsOneWidget);
-    expect(find.descendant(of: loginItem, matching: find.text('Log in')),
+    expect(find.descendant(of: loginItem, matching: find.text('Account access')),
         findsOneWidget);
     expect(tester.takeException(), isNull);
 

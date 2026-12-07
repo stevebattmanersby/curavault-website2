@@ -24,7 +24,7 @@ class TermsPage extends StatelessWidget {
                 'This marketing website is provided “as-is” for informational purposes only. Features and pricing shown here may change.',
               ),
               _Para(
-                'Do not upload or submit sensitive information via placeholder forms on this site. When the product is live, submission methods and security details will be clearly documented.',
+                'Do not upload or submit sensitive information via this marketing site. When the product is live, submission methods and security details will be clearly documented.',
               ),
               _Para(
                 'By using this site, you agree not to misuse it, attempt unauthorized access, or interfere with its operation.',
